@@ -3,7 +3,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { Toaster } from "sonner";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { initVitals } from "@/lib/vitals";
 import dynamic from "next/dynamic";
 const WalletConnectModal = dynamic(() => import("@/components/wallet/WalletConnectModal"), {
   ssr: false,
@@ -37,6 +38,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
         },
       })
   );
+
+  useEffect(() => {
+    initVitals();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
