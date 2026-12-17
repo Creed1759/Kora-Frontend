@@ -1,0 +1,1880 @@
+{
+  "metadata": {
+    "investorDashboard": {
+      "title": "Painel do investidor",
+      "description": "Acompanhe suas posições, rendimento e desempenho da carteira na Kora Protocol.",
+      "ogDescription": "Monitore seus investimentos, rendimento e atividade de pagamento na Kora Protocol.",
+      "ogImageAlt": "Painel do investidor da Kora Protocol"
+    },
+    "smeDashboard": {
+      "title": "Painel de PMEs",
+      "description": "Gerencie suas faturas, financiamento e pagamentos na Kora Protocol.",
+      "ogDescription": "Acompanhe o financiamento de faturas e os pagamentos no painel de PMEs da Kora Protocol.",
+      "ogImageAlt": "Painel de PMEs da Kora Protocol"
+    },
+    "settings": {
+      "title": "Configurações",
+      "description": "Gerencie suas notificações, limites e preferências na Kora Protocol.",
+      "ogDescription": "Configure notificações, limites de concentração e preferências na Kora Protocol.",
+      "ogImageAlt": "Configurações da Kora Protocol"
+    }
+  },
+  "nav": {
+    "marketplace": "Mercado",
+    "invest": "Investir",
+    "myInvoices": "Minhas Faturas",
+    "createInvoice": "Criar Fatura",
+    "history": "Histórico",
+    "secondaryMarket": "Mercado Secundário",
+    "addressBook": "Agenda de Endereços",
+    "switchToLight": "Mudar para modo claro",
+    "switchToDark": "Mudar para modo escuro",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "testnet": "TESTNET"
+  },
+  "wallet": {
+    "connect": "Conectar Carteira",
+    "connectToAccess": "Conecte sua carteira Stellar para acessar o Kora Protocol.",
+    "connectTitle": "Conectar Carteira",
+    "disconnect": "Desconectar",
+    "disconnectTitle": "Desconectar carteira?",
+    "disconnectConfirm": "Tem certeza? Isso encerrará sua sessão da carteira e redirecionará das páginas protegidas.",
+    "balances": "Saldos",
+    "copyAddress": "Copiar endereço",
+    "viewExplorer": "Ver no Explorador",
+    "notificationSettings": "Configurações de notificação",
+    "fundTestnet": "Financiar Conta Testnet",
+    "funding": "Financiando...",
+    "fundingTestnet": "Financiando conta testnet...",
+    "fundSuccess": "Conta testnet financiada com 10.000 XLM",
+    "fundFailed": "Falha no financiamento",
+    "getTestnetUsdc": "Obter USDC de testnet",
+    "mintingUsdc": "Cunhando USDC de testnet…",
+    "mintingUsdcShort": "Cunhando USDC…",
+    "mintUsdcSuccess": "USDC de testnet cunhado — saldo atualizado",
+    "mintUsdcFailed": "Falha ao cunhar USDC de testnet",
+    "faucetHint": "Precisa de USDC para financiar? Cunhe USDC de testnet grátis para continuar.",
+    "cancel": "Cancelar",
+    "popular": "Popular",
+    "notInstalled": "Não instalado",
+    "install": "Instalar",
+    "retry": "Tentar novamente",
+    "termsPrefix": "Ao conectar, você concorda com nossos",
+    "termsLink": "Termos de Serviço",
+    "connectGuardTitle": "Conecte sua carteira para continuar",
+    "connectGuardDesc": "Esta página requer uma carteira conectada.",
+    "insufficientUsdcTitle": "USDC insuficiente para financiar",
+    "insufficientUsdcDesc": "Você precisa de mais {shortfall} USDC para financiar este valor. Seu saldo é {balance}.",
+    "insufficientUsdcEmpty": "Sua carteira ainda não tem USDC. Adicione USDC para começar a financiar faturas.",
+    "insufficientUsdcCta": "Obter USDC",
+    "insufficientUsdcBridge": "Transferir USDC para a Stellar",
+    "sessionExpiredTitle": "Sessão da carteira inativa",
+    "sessionExpiredDesc": "Desbloqueie sua extensão de carteira ou reconecte para continuar.",
+    "reconnect": "Reconectar Carteira",
+    "reconnecting": "Reconectando...",
+    "restoringSession": "Restaurando sessão da carteira...",
+    "balanceLoadFailed": "Falha ao carregar saldos",
+    "unfundedAccountTitle": "Ative sua conta Stellar",
+    "unfundedAccountDescription": "Esta conta ainda não tem XLM. Adicione fundos para ativá-la e carregar os saldos.",
+    "fundWithXlm": "Adicionar XLM com o Friendbot",
+    "walletConnected": "Carteira conectada",
+    "redirecting": "Levando você ao seu painel…",
+    "mobileApp": "Aplicativo móvel",
+    "openInApp": "Abrir no aplicativo",
+    "deepLinkWaiting": "Aguardando o aplicativo da carteira abrir…",
+    "networkMismatch": "Conectado a {current}, mas o aplicativo requer {expected}{passphrase}. Mude a rede da sua carteira para continuar.",
+    "passphraseMismatch": " (incompatibilidade de frase secreta)",
+    "watchOnly": "Somente Visualização",
+    "exitWatchMode": "Sair do Modo de Visualização",
+    "switchAccount": "Trocar Conta",
+    "accountSettings": {
+      "title": "Configurações da Conta",
+      "description": "Configure notificações e verifique seus limites de identidade.",
+      "notifications": "Notificações",
+      "identityVerification": "Verificação de Identidade (KYC)"
+    },
+    "kyc": {
+      "status": "Status do KYC",
+      "verified": "Verificado",
+      "pending": "Em Análise",
+      "rejected": "Rejeitado",
+      "unverified": "Não Verificado",
+      "unlimited": "Ilimitado",
+      "limit": "Limite: $10.000",
+      "noneDescription": "Verifique sua identidade para aumentar sua capacidade de financiamento acima de $10.000 USDC e desbloquear operações secundárias.",
+      "pendingDescription": "Seus documentos foram enviados à Synaps e estão em análise. O processo geralmente termina em 5 minutos.",
+      "rejectedDescription": "Sua solicitação de verificação foi rejeitada. Reenvie seus documentos de verificação.",
+      "verifiedDescription": "Sua identidade está totalmente verificada! Você tem acesso a limites de financiamento ilimitados e mercados secundários globais.",
+      "resubmit": "Reenviar Documentos",
+      "verify": "Verificar com a Synaps"
+    },
+    "trustline": {
+      "eurc": {
+        "cta": "Adicionar linha de confiança EURC",
+        "adding": "Adicionando EURC…",
+        "loading": "Adicionando linha de confiança EURC…",
+        "success": "Linha de confiança EURC adicionada com sucesso",
+        "error": "Falha ao adicionar linha de confiança EURC"
+      },
+      "usdc": {
+        "cta": "Adicionar linha de confiança USDC",
+        "adding": "Adicionando USDC…",
+        "loading": "Adicionando linha de confiança USDC…",
+        "success": "Linha de confiança USDC adicionada — saldo será atualizado em breve",
+        "error": "Falha ao adicionar linha de confiança USDC"
+      }
+    }
+  },
+  "transaction": {
+    "building": "Construindo transação…",
+    "simulating": "Simulando transação…",
+    "signing": "Aguardando assinatura da carteira…",
+    "submitting": "Enviando para a rede Stellar…",
+    "polling": "Aguardando confirmação…",
+    "confirmed": "Transação confirmada!",
+    "failed": "Transação falhou",
+    "signatureInterrupted": "Assinatura da carteira interrompida",
+    "signatureInterruptedHint": "Nada foi assinado nem enviado. Tente novamente para assinar a mesma transação.",
+    "retry": "Tentar novamente",
+    "dismiss": "Fechar",
+    "cancelSigningSafely": "Cancelar assinatura com segurança",
+    "addExtraTime": "Adicionar tempo extra para uma carteira lenta",
+    "cancelTransactionSigningSafely": "Cancelar a assinatura da transação com segurança"
+  },
+  "landing": {
+    "headline": "Financiamento de Faturas, On-Chain",
+    "badge": "Ao vivo na Stellar Testnet",
+    "subtitle": "Desbloqueie capital de giro para PMEs de mercados emergentes com financiamento de faturas on-chain, liquidez em stablecoin e acesso transparente a investidores — tudo sem custódia.",
+    "financeInvoice": "Financiar Minha Fatura",
+    "browseMarketplace": "Explorar Mercado",
+    "exploreMarketplace": "Explorar Mercado",
+    "createInvoice": "Criar Fatura",
+    "ctaTitle": "Pronto para desbloquear seu capital?",
+    "ctaSubtitle": "Junte-se a centenas de PMEs que já financiam faturas no Kora Protocol.",
+    "howItWorksTitle": "Como Funciona",
+    "howItWorksSubtitle": "Cinco passos da fatura à liquidez",
+    "featuresTitle": "Construído para a Economia Real",
+    "featuresSubtitle": "Infraestrutura de nível institucional para PMEs de mercados emergentes",
+    "architectureTitle": "Arquitetura do Protocolo",
+    "architectureSubtitle": "Totalmente on-chain, sem custódia e auditável",
+    "stats": {
+      "totalInvoices": "Total de Faturas",
+      "totalFinanced": "Total Financiado em USDC",
+      "averageApr": "APR Médio",
+      "totalVolume": "Volume Total Financiado",
+      "activeInvoices": "Faturas Ativas",
+      "liquidityProviders": "Provedores de Liquidez",
+      "avgApr": "APR Médio"
+    },
+    "howItWorks": {
+      "step1Title": "Conectar Carteira",
+      "step1Desc": "Conecte sua carteira Stellar (Freighter, xBull, LOBSTR) para acessar o protocolo.",
+      "step2Title": "Enviar Fatura",
+      "step2Desc": "Envie sua fatura não paga. Os metadados são armazenados no IPFS; o NFT é criado no Soroban.",
+      "step3Title": "Listar no Mercado",
+      "step3Desc": "Defina sua taxa de desconto e investimento mínimo. Sua fatura fica ativa instantaneamente.",
+      "step4Title": "Receber Liquidez",
+      "step4Desc": "Investidores financiam sua fatura. USDC é transferido para sua carteira imediatamente.",
+      "step5Title": "Reembolsar e Encerrar",
+      "step5Desc": "Na data de vencimento, reembolse o valor financiado. Investidores recebem principal + rendimento."
+    },
+    "features": {
+      "instantTitle": "Liquidação Instantânea",
+      "instantDesc": "Contratos inteligentes Soroban liquidam transações em segundos, não em dias.",
+      "nonCustodialTitle": "Sem Custódia",
+      "nonCustodialDesc": "Seus ativos ficam na sua carteira. Contratos inteligentes mantêm o escrow, não nós.",
+      "globalTitle": "Acesso Global",
+      "globalDesc": "PMEs da África, Ásia e América Latina acessam financiamento de nível institucional.",
+      "transparentTitle": "Risco Transparente",
+      "transparentDesc": "Pontuações de risco e histórico de pagamentos on-chain visíveis a todos os participantes."
+    },
+    "architecture": {
+      "appLayer": "Camada de Aplicação",
+      "protocolLayer": "Camada de Protocolo",
+      "storageLayer": "Camada de Armazenamento"
+    }
+  },
+  "marketplace": {
+    "title": "Mercado de Faturas",
+    "subtitle": "Descobrindo oportunidades...",
+    "showing": "Exibindo {count} faturas listadas",
+    "indexerWatermark": {
+      "fresh": "Indexador sincronizado {time}",
+      "stale": "Dados do indexador desatualizados — última sincronização {time}"
+    },
+    "indexer": {
+      "synced": "Indexado {time} · ledger {ledger}",
+      "stale": "A disponibilidade pode estar desatualizada — última indexação {time}"
+    },
+    "shareFilters": "Compartilhar Filtros",
+    "shareFiltersCopied": "Link do filtro copiado para a área de transferência",
+    "exportCsv": "Exportar CSV",
+    "exportCsvAria": "Exportar os resultados ativos do mercado para CSV",
+    "searchPlaceholder": "Buscar por devedor, número de fatura ou jurisdição…",
+    "clearSearch": "Limpar busca",
+    "filters": "Filtros",
+    "quickFilters": "Filtros Rápidos",
+    "marketplaceFilters": "Filtros do Mercado",
+    "filterInvoices": "Filtrar Faturas",
+    "active": "{count} ativo(s)",
+    "resetFilters": "Redefinir Todos os Filtros",
+    "activeOnly": "Apenas Ativas",
+    "activeFilters": "Filtros ativos",
+    "filterRemoved": "Filtro \"{label}\" removido",
+    "activeFilterRiskTier": "Risco: {tier}",
+    "activeFilterAprRange": "APR: {min}%–{max}%",
+    "removeFilterAria": "Remover filtro: {label}",
+    "clearAllFiltersAria": "Limpar todos os filtros ativos",
+    "allFiltersCleared": "Todos os filtros foram limpos",
+    "activeFiltersKeyboardHint": "Use as setas para navegar entre os filtros ativos. Pressione Delete ou Backspace para remover o filtro em foco.",
+    "activeOnlyDesc": "Ocultar faturas totalmente financiadas ou inadimplentes",
+    "showExpired": "Mostrar expiradas",
+    "showExpiredDesc": "Incluir listagens cuja data de expiração já passou",
+    "aprRange": "Faixa de APR",
+    "riskTier": "Nível de Risco",
+    "categories": "Categorias",
+    "jurisdictions": "Jurisdições",
+    "allCategories": "Todas as Categorias",
+    "allJurisdictions": "Todas as Jurisdições",
+    "noResults": "Nenhuma fatura corresponde aos seus filtros",
+    "noResultsDesc": "Não encontramos nenhuma listagem ativa com sua seleção atual. Tente redefinir seus filtros para explorar outras oportunidades.",
+    "clearAllFilters": "Limpar Todos os Filtros",
+    "offlineEmptyTitle": "Nenhuma fatura em cache disponível offline",
+    "offlineEmptyDesc": "Conecte-se à internet para carregar o mercado. Os anúncios em cache aparecerão aqui quando você estiver offline após uma visita anterior.",
+    "recovery": {
+      "clearRiskTiers": "Limpar níveis de risco",
+      "widenApr": "Ampliar faixa de APR",
+      "clearJurisdictions": "Limpar jurisdições",
+      "clearCategories": "Limpar categorias",
+      "showAllStatuses": "Mostrar todos os status"
+    },
+    "loadingMore": "Carregando mais…",
+    "allLoaded": "Todas as faturas carregadas",
+    "newInvoicesAnnouncement": "{count, plural, one {# nova fatura carregada} other {# novas faturas carregadas}} — {total} exibidas",
+    "allLoadedAnnouncement": "Todas as faturas carregadas — fim da lista",
+    "backToTop": "↑ Topo",
+    "recent": "Recente",
+    "clear": "Limpar",
+    "sort": {
+      "ariaLabel": "Ordenar faturas",
+      "aprDesc": "APR: Maior para Menor",
+      "aprAsc": "APR: Menor para Maior",
+      "amountDesc": "Valor: Maior para Menor",
+      "amountAsc": "Valor: Menor para Maior",
+      "dueSoonest": "Vencimento: Mais Próximo",
+      "dueLatest": "Vencimento: Mais Distante",
+      "newest": "Listadas Mais Recentemente"
+    },
+    "jurisdictionLabels": {
+      "US": "Estados Unidos",
+      "EU": "União Europeia",
+      "UK": "Reino Unido",
+      "NG": "Nigéria",
+      "KE": "Quênia",
+      "GH": "Gana",
+      "ZA": "África do Sul",
+      "OTHER": "Outro",
+      "IN": "Índia",
+      "BR": "Brasil"
+    },
+    "categoryLabels": {
+      "manufacturing": "Manufatura",
+      "services": "Serviços",
+      "agriculture": "Agricultura",
+      "technology": "Tecnologia",
+      "healthcare": "Saúde",
+      "retail": "Varejo",
+      "construction": "Construção",
+      "export": "Exportação",
+      "logistics": "Logística",
+      "energy": "Energia",
+      "finance": "Finanças",
+      "other": "Outro"
+    },
+    "taxonomyPreview": {
+      "title": "Pré-visualização da Taxonomia de Categorias",
+      "badge": "Prévia Dev",
+      "subtitle": "Pré-visualização para desenvolvedores da taxonomia de categorias, distribuição de estoque e paridade de rótulos i18n.",
+      "totalCategories": "Total de Categorias",
+      "activeCategories": "Ativas no Estoque",
+      "unusedCategories": "Categorias Não Utilizadas",
+      "missingTranslations": "Traduções Ausentes",
+      "filterAll": "Todas",
+      "filterActive": "Apenas Ativas",
+      "filterUnused": "Apenas Não Utilizadas",
+      "filterMissingI18n": "Apenas Falta i18n",
+      "searchPlaceholder": "Buscar chaves ou rótulos de taxonomia...",
+      "key": "Chave",
+      "label": "Rótulo",
+      "icon": "Ícone",
+      "inventoryCount": "Estoque Ao Vivo",
+      "i18nStatus": "Paridade de Idiomas",
+      "unusedWarning": "0 listagens no estoque",
+      "copyTaxonomy": "Copiar JSON da Taxonomia",
+      "copied": "Copiado para a área de transferência!",
+      "close": "Fechar Prévia",
+      "openPreview": "Prévia da Taxonomia",
+      "sources": "Fontes",
+      "filterSource": "Filtros do Mercado",
+      "schemaSource": "Esquema de Metadatos",
+      "marketplaceSource": "Marketplace"
+    },
+    "comparison": {
+      "selectionHint": "Seleção de comparação: {count} selecionadas. Use as setas para navegar, espaço para alternar e Shift mais setas para selecionar um intervalo.",
+      "barAriaLabel": "Barra de comparação de faturas",
+      "compare": "Comparar",
+      "loading": "Carregando {id}…",
+      "add": "+ Adicionar",
+      "shareAriaLabel": "Copiar link compartilhável de comparação",
+      "share": "Compartilhar",
+      "copied": "Copiado!",
+      "clearAriaLabel": "Limpar todas as comparações",
+      "selectAtLeastTwo": "Selecione pelo menos 2 faturas para comparar",
+      "openTable": "Abrir tabela de comparação",
+      "maxReached": "Máx atingido",
+      "limitReached": "A comparação está cheia: máximo de {max} faturas. Remova uma para adicionar outra."
+    },
+    "watchlist": {
+      "ariaLabel": "Lista de monitoramento de faturas",
+      "closeAriaLabel": "Fechar lista de monitoramento",
+      "title": "Lista de monitoramento",
+      "watchedCount": "{count, plural, one {# fatura monitorada} other {# faturas monitoradas}}",
+      "emptyState": "Favorite uma fatura para acompanhá-la aqui.",
+      "raised": "captado",
+      "unstar": "Desmarcar {invoiceNumber}",
+      "alertPreferences": "Preferências de alertas",
+      "fundingProgress": "Progresso do financiamento",
+      "statusChanges": "Mudanças de status",
+      "aprChanges": "Mudanças de TAE",
+      "alertsPaused": "Os alertas estão pausados.",
+      "alerts": {
+        "statusChanged": "O status de {invoiceNumber} mudou para {status}.",
+        "fundingProgress": "O financiamento de {invoiceNumber} chegou a {percent}.",
+        "aprChanged": "O APR de {invoiceNumber} mudou para {apr}.",
+        "statuses": { "draft": "Rascunho", "pending_mint": "Mint pendente", "listed": "Listada", "partially_funded": "Parcialmente financiada", "active": "Ativa", "fully_funded": "Totalmente financiada", "repaid": "Quitada", "defaulted": "Em inadimplência", "cancelled": "Cancelada" }
+      }
+    },
+    "searchAria": "Buscar no mercado",
+    "loadMoreFailed": "Falha ao carregar mais faturas.",
+    "retryLoading": "Tentar carregar novamente"
+  },
+  "invoiceDetail": {
+    "yieldCalculator": {
+      "title": "Projeção de rendimento",
+      "expectedReturn": "Retorno esperado",
+      "annualisedYield": "Rendimento anualizado",
+      "breakEvenDate": "Data de equilíbrio",
+      "netYield": "Rendimento líquido",
+      "approxUsd": "Aprox. USD",
+      "invalidData": "Projeção de rendimento indisponível: os dados de financiamento são inválidos.",
+      "capReached": "O valor excede o limite de financiamento restante. Reduza seu investimento para ver uma projeção válida.",
+      "zeroApr": "APR de 0%: este investimento não gerará rendimento.",
+      "noYield": "Nenhum rendimento será gerado com estas condições.",
+      "priceUnavailable": "Estimativa em USD indisponível: preço do oráculo ausente.",
+      "a11yLabel": "Projeção de rendimento do seu investimento"
+    },
+    "backToMarketplace": "Voltar ao Mercado",
+    "financingTerms": "Condições de Financiamento",
+    "fundingProgress": "Progresso do Financiamento",
+    "ipfsPreview": "Pré-visualização do Documento IPFS",
+    "fundThisInvoice": "Financiar Esta Fatura",
+    "expectedApr": "APR Esperado",
+    "maturity": "Vencimento",
+    "connectToInvest": "Conecte sua carteira Stellar para visualizar rendimentos e começar a investir.",
+    "connectWalletToInvest": "Conectar Carteira para Investir",
+    "insufficientUsdc": {
+      "title": "Saldo USDC insuficiente",
+      "description": "Sua carteira tem {available} USDC, mas este investimento exige {required}. Adquira USDC e atualize seu saldo para continuar.",
+      "acquire": "Adquirir USDC"
+    },
+    "selfFundBlocked": "Auto-Financiamento Bloqueado",
+    "selfFundDesc": "Você não pode financiar sua própria fatura. As regras de escrow de factoring descoupado restringem os proprietários de faturas de participar como provedores de liquidez.",
+    "cannotFundOwn": "Você não pode financiar sua própria fatura",
+    "fullyFundedTitle": "Fatura Totalmente Financiada",
+    "fullyFundedDesc": "Esta fatura atingiu sua meta de financiamento e está agora bloqueada em escrow de contrato inteligente.",
+    "fullyFunded": "Totalmente Financiada",
+    "investmentAmount": "Valor do Investimento (USDC)",
+    "fundInvoice": "Financiar Fatura",
+    "escrowNote": "Os depósitos de liquidez são mantidos com segurança em contratos inteligentes de escrow Soroban até que o reembolso seja confirmado.",
+    "pendingConfirmation": "Aguardando confirmação",
+    "viewDocument": "Ver Documento da Fatura",
+    "documentUnavailable": "Documento indisponível",
+    "documentUnavailableDesc": "Não foi possível carregar o documento PDF.",
+    "downloadPdf": "Baixar PDF",
+    "noDocumentTitle": "Sem pré-visualização de documento disponível",
+    "noDocumentDesc": "Esta fatura não possui um PDF ou URL de documento anexado.",
+    "pdfReady": "PDF pronto para download",
+    "raised": "{amount} arrecadado(s)",
+    "percentOf": "{percent}% de {total}",
+    "investors": "Investidores",
+    "remaining": "Restante",
+    "closes": "Encerra",
+    "issued": "Emitida em {date}",
+    "due": "Vence em {date}",
+    "terms": {
+      "invoiceAmount": "Valor da Fatura",
+      "financingAmount": "Valor do Financiamento",
+      "discountRate": "Taxa de Desconto",
+      "apr": "APR",
+      "tenor": "Prazo",
+      "repaymentDate": "Data de Reembolso",
+      "minInvestment": "Investimento Mínimo",
+      "maxInvestment": "Investimento Máximo",
+      "daysRemaining": "Dias Restantes",
+      "days": "{count} dias"
+    },
+    "investment": {
+      "principal": "Principal do Investimento",
+      "holdingDuration": "Duração da Posição",
+      "totalPayoff": "Pagamento Total Esperado",
+      "netYield": "Rendimento Líquido",
+      "days": "{count} dias"
+    },
+    "errors": {
+      "minInvestment": "O investimento mínimo é {amount}",
+      "exceedsCapacity": "O valor excede a capacidade restante de {amount}",
+      "insufficientBalance": "Saldo USDC insuficiente. Disponível: {amount}",
+      "invalidAmount": "Insira um valor de financiamento válido",
+      "maxInvestment": "O investimento máximo é {amount}",
+      "dustRemainder": "Isso deixaria menos que o ticket mínimo sem financiamento. Financie o total restante de {amount} ou deixe pelo menos {min}."
+    },
+    "hint": {
+      "minRemaining": "Mín: ${min} · Capacidade Restante: ${remaining}"
+    },
+    "ipfsLoadingPreview": "Carregando prévia do documento…",
+    "ipfsRetry": "Tentar novamente",
+    "ipfsOpenInNewTab": "Abrir em nova aba",
+    "ipfsErrorTitle": "Prévia do documento indisponível",
+    "ipfsErrorDesc": "O gateway IPFS não respondeu a tempo. Você pode tentar novamente ou abrir o documento diretamente.",
+    "ipfsOfflineTitle": "Você está offline",
+    "ipfsOfflineDesc": "A prévia do documento requer conexão com a internet.",
+    "ipfsDownloadPdf": "Baixar PDF"
+  },
+  "createInvoice": {
+    "title": "Criar Fatura",
+    "subtitle": "Tokenize sua fatura e acesse liquidez instantânea",
+    "steps": {
+      "details": "Dados da Fatura",
+      "terms": "Condições de Financiamento",
+      "review": "Envio e Revisão"
+    },
+    "fields": {
+      "addressBook": {
+        "noAddress": "Não há endereço para salvar",
+        "invalidAddress": "Formato de endereço Stellar inválido",
+        "saved": "Salvo na agenda de endereços"
+      },
+      "invoiceNumber": "Número da Fatura",
+      "invoiceNumberPlaceholder": "FAT-2024-0001",
+      "debtorName": "Nome da Empresa Devedora",
+      "debtorNamePlaceholder": "Acme Corporação Ltda",
+      "debtorAddress": "Endereço do Devedor",
+      "debtorAddressPlaceholder": "Rua Comercial, 123, Cidade, País",
+      "addToAddressBook": "+ Adicionar à Agenda",
+      "invoiceAmount": "Valor da Fatura (USDC)",
+      "invoiceAmountHint": "Mínimo 100 USDC",
+      "dueDate": "Data de Vencimento",
+      "description": "Descrição / Memo",
+      "descriptionPlaceholder": "Detalhes opcionais ou condições da fatura...",
+      "jurisdiction": "Jurisdição",
+      "category": "Categoria do Setor",
+      "debtorPrivacy": "Nível de Privacidade do Devedor",
+      "discountRate": "Taxa de Desconto (%)",
+      "minInvestment": "Investimento Mínimo (USDC)",
+      "minInvestmentHint": "Menor valor que um único investidor pode contribuir",
+      "listingExpiry": "Data de Expiração da Listagem",
+      "listingExpiryHint": "Quando o período de listagem se encerra"
+    },
+    "preview": {
+      "title": "Pré-visualização ao Vivo",
+      "subtitle": "Revise os dados da fatura enquanto digita.",
+      "step": "Passo 1 de 3",
+      "invoice": "Fatura",
+      "debtor": "Devedor",
+      "amount": "Valor",
+      "dueDate": "Vencimento",
+      "jurisdiction": "Jurisdição",
+      "invoicePlaceholder": "FAT-XXXX-XXXX",
+      "descriptionPlaceholder": "Adicione um memo ou descrição para resumir a fatura.",
+      "debtorPlaceholder": "Nome da Empresa Devedora",
+      "debtorAddressPlaceholder": "O endereço do devedor será exibido aqui.",
+      "selectDueDate": "Selecionar data de vencimento",
+      "select": "Selecionar"
+    },
+    "financingPreview": {
+      "title": "Pré-visualização do Financiamento",
+      "daysToMaturity": "{count} dias para o vencimento",
+      "youReceive": "Valor do Financiamento (Você Recebe)",
+      "investorPayout": "Pagamento ao Investidor no Vencimento",
+      "capitalSeek": "Capital Buscado ({percent}%)",
+      "yieldCost": "Custo do Rendimento ({percent}%)",
+      "netFinanceCost": "Custo Financeiro Líquido (Rendimento)",
+      "effectiveApr": "APR Efetivo"
+    },
+    "notAvailable": "N/D",
+    "upload": {
+      "document": "Documento da Fatura",
+      "progress": {
+        "uploading": "Enviando fatura para o IPFS…",
+        "building": "Construindo transação on-chain…",
+        "ipfsPin": "Pin IPFS",
+        "onChainMint": "Criação on-chain",
+        "pinDescription": "Fixando o documento da fatura no IPFS. Isso ancora o hash do documento na blockchain.",
+        "chainDescription": "Construindo e simulando a transação de criação no Soroban."
+      },
+      "ipfsUnavailable": {
+        "title": "O armazenamento IPFS está temporariamente indisponível.",
+        "description": "Sua fatura não pode ser criada agora. Todos os dados do formulário foram salvos; tente novamente quando o serviço se recuperar.",
+        "retrying": "Verificando novamente automaticamente… (tentativa {count})",
+        "retryAriaLabel": "Tentar verificação de status novamente",
+        "checking": "Verificando a disponibilidade do armazenamento IPFS…"
+      },
+      "dragDrop": "Arraste e solte o PDF da fatura aqui",
+      "orClick": "ou clique para navegar",
+      "maxSize": "Apenas PDF · Máx 10MB",
+      "uploading": "Enviando para IPFS...",
+      "uploaded": "Enviado",
+      "remove": "Remover",
+      "errors": {
+        "tooLarge": "Arquivo muito grande. O tamanho máximo é exatamente 10MB.",
+        "invalidType": "Tipo de arquivo inválido. Apenas documentos PDF são permitidos.",
+        "invalidMagicBytes": "O arquivo selecionado não é um documento PDF válido (cabeçalho %PDF- ausente).",
+        "required": "Por favor, envie o PDF da fatura antes de criar o token.",
+        "virusScanRejected": "Arquivo rejeitado pela verificação de segurança",
+        "virusScanRejectedDescription": "{reason} Por favor, selecione um arquivo diferente e tente novamente.",
+        "virusScanInfo": "Saiba mais sobre nossa verificação de segurança"
+      }
+    },
+    "review": {
+      "summary": "Resumo",
+      "financingCapital": "Capital de Financiamento",
+      "title": "Revisar e Criar Token",
+      "subtitle": "Confirme os dados da fatura antes de criar o token no Soroban",
+      "mintButton": "Criar NFT da Fatura",
+      "minting": "Criando token...",
+      "connectToMint": "Conecte a carteira para criar o token"
+    },
+    "success": {
+      "title": "Fatura Tokenizada!",
+      "subtitle": "Sua fatura foi tokenizada como um NFT na rede Stellar Soroban e está pronta para receber financiamento.",
+      "tokenId": "ID do Token NFT",
+      "tokenIdFormatted": "#{id}",
+      "tokenPending": "Confirmação pendente",
+      "syncingBadge": "Sincronizando",
+      "indexerLag": "Indexação em andamento",
+      "txHash": "Hash da Transação",
+      "ipfsCid": "CID de Metadados IPFS",
+      "verifyStellar": "Verificar no Stellar Expert",
+      "viewMarketplace": "Ver no Mercado"
+    },
+    "navigation": {
+      "next": "Próximo",
+      "back": "Voltar",
+      "nextStep": "Próximo: {step}"
+    },
+    "privacy": {
+      "full": "Completo (Nome + Endereço)",
+      "partial": "Parcial (Apenas Nome)",
+      "anonymized": "Anonimizado (Setor + País)"
+    },
+    "discountRateDesc": "O desconto oferecido aos investidores. Uma taxa maior atrai financiamento mais rápido, mas aumenta o custo.",
+    "transaction": {
+      "signingTitle": "Assinatura Necessária",
+      "submittingTitle": "Enviando Transação",
+      "signingDescription": "Abra a extensão da sua carteira Stellar e assine a transação para autorizar a criação do NFT da fatura on-chain.",
+      "submittingDescription": "Transmitindo sua transação para a rede Stellar. Aguardando o consenso do ledger…",
+      "failedTitle": "Falha ao Criar Token",
+      "failedDescription": "Algo deu errado ao criar sua fatura. Tente novamente.",
+      "retry": "Tentar Criar Novamente"
+    },
+    "kybGate": {
+      "title": "Verificação Comercial Necessária",
+      "subtitleNone": "Para criar uma fatura no Kora, sua conta de PME deve concluir a verificação KYB. O processo leva cerca de 2 minutos.",
+      "subtitlePending": "Seus documentos de verificação estão em análise. Continuaremos automaticamente quando forem aprovados; esta página será atualizada.",
+      "subtitleRejected": "Sua tentativa anterior de verificação não foi bem-sucedida. Reenvie um documento claro e sem cortes.",
+      "ctaNone": "Iniciar Verificação",
+      "ctaRejected": "Verificar Empresa Novamente",
+      "ctaPending": "Verificando status da verificação…",
+      "backToWizard": "Voltar ao Assistente",
+      "whatYouNeed": "Você precisará de:",
+      "needIdDoc": "Documento de identidade oficial ou registro comercial",
+      "needProofAddress": "Comprovante de endereço comercial",
+      "needTime": "Leva aproximadamente 2 minutos",
+      "complianceNote": "A verificação é realizada pela Synaps e exigida pelos padrões globais de conformidade AML/KYB."
+    },
+    "draftRecovery": {
+      "title": "Você tem um rascunho de fatura não finalizado",
+      "description": "Encontramos um rascunho salvo da sua sessão anterior. Deseja continuar de onde parou?",
+      "resume": "Continuar Rascunho",
+      "discard": "Descartar"
+    },
+    "errors": {
+      "partialIpfsCleanup": "A criação da fatura falhou. Os arquivos já enviados ao IPFS foram removidos.",
+      "partialIpfsCleanupFailed": "A criação da fatura falhou. Alguns arquivos enviados não puderam ser removidos; eles expirarão automaticamente.",
+      "mintFailed": "Não foi possível preparar a fatura para assinatura. Tente novamente."
+    }
+  },
+  "smeDashboard": {
+    "title": "Painel PME",
+    "subtitle": "Gerencie seu financiamento de faturas",
+    "newInvoice": "Nova Fatura",
+    "myInvoices": "Minhas Faturas",
+    "connectTitle": "Conecte sua carteira",
+    "connectDesc": "Conecte para visualizar e gerenciar suas faturas",
+    "repaymentDue": "Reembolso Próximo do Vencimento",
+    "repaymentDueDesc": "Você tem faturas se aproximando da data de reembolso. Certifique-se de ter saldo suficiente de USDC.",
+    "stats": {
+      "totalFinanced": "Total Financiado",
+      "activeInvoices": "Faturas Ativas",
+      "pendingRepayment": "Reembolso Pendente",
+      "repaymentRate": "Taxa de Reembolso",
+      "allTime": "Todo período",
+      "thisMonth": "12,4% este mês"
+    },
+    "table": {
+      "invoice": "Fatura",
+      "debtor": "Devedor",
+      "amount": "Valor",
+      "apr": "APR",
+      "progress": "Progresso",
+      "status": "Status",
+      "dueDate": "Vencimento",
+      "repay": "Reembolsar",
+      "cancel": "Cancelar",
+      "view": "Ver →"
+    },
+    "empty": {
+      "title": "Nenhuma fatura ainda",
+      "message": "Crie sua primeira fatura para começar a captar liquidez."
+    },
+    "batch": {
+      "disabledTitle": "As ações em lote estão desativadas",
+      "disabledDesc": "O cancelamento e o pagamento em lote estão desativados nesta implantação. Operadores auto-hospedados podem ativá-los definindo {envVar}=true.",
+      "disabledDocs": "Documentação de feature flags",
+      "title": "Resumo da Operação em Lote",
+      "exportSelected": "Exportar selecionados",
+      "processingLabel": "Cancelando {count} fatura(s)..."
+    },
+    "filters": {
+      "statusLabel": "Status",
+      "statusAria": "Filtrar faturas por status"
+    },
+    "statusFilters": {
+      "all": "Todos os status",
+      "draft": "Rascunho",
+      "pending_mint": "Emissão pendente",
+      "listed": "Listada",
+      "partially_funded": "Parcialmente financiada",
+      "fully_funded": "Totalmente financiada",
+      "active": "Ativa",
+      "repaid": "Liquidada",
+      "defaulted": "Inadimplente",
+      "cancelled": "Cancelada"
+    },
+    "batchCancel": {
+      "title": "{count, plural, one {Cancelar # fatura?} other {Cancelar # faturas?}}",
+      "body": "{count, plural, one {Você está prestes a cancelar <b>uma fatura não financiada</b>.} other {Você está prestes a cancelar <b># faturas não financiadas</b>.}} As transações são executadas sequencialmente; uma falha não bloqueará o restante da fila.",
+      "confirm": "{count, plural, one {Sim, cancelar # fatura} other {Sim, cancelar # faturas}}"
+    },
+    "batchRepay": {
+      "title": "{count, plural, one {Liquidar # fatura?} other {Liquidar # faturas?}}",
+      "body": "{count, plural, one {Você está prestes a liquidar <b>uma fatura vencida</b>.} other {Você está prestes a liquidar <b># faturas vencidas</b>.}} Cada liquidação é assinada e enviada sequencialmente.",
+      "confirm": "{count, plural, one {Sim, liquidar # fatura} other {Sim, liquidar # faturas}}"
+    },
+    "goBack": "Voltar"
+  },
+  "investorDashboard": {
+    "title": "Painel do Investidor",
+    "subtitle": "Acompanhe sua carteira de financiamento de faturas",
+    "browseMarketplace": "Explorar Mercado",
+    "connectTitle": "Conecte sua carteira",
+    "connectDesc": "Conecte para visualizar sua carteira de investimentos",
+    "connectWallet": {
+      "title": "Conecte sua carteira",
+      "description": "Conecte para visualizar sua carteira de investimentos e começar a ganhar rendimentos."
+    },
+    "error": {
+      "title": "Falha ao carregar carteira",
+      "description": "Não foi possível buscar suas posições. Verifique sua conexão e tente novamente.",
+      "timeout": "O carregamento da sua carteira está demorando mais do que o habitual. Por favor, tente novamente.",
+      "retry": "Tentar novamente"
+    },
+    "stats": {
+      "portfolioValue": "Valor da Carteira",
+      "expectedYield": "Rendimento Esperado",
+      "expectedReturn": "Retorno Esperado",
+      "yieldEarned": "Rendimento Obtido",
+      "activePositions": "Posições Ativas",
+      "avgApr": "APR Médio",
+      "activePositionsChange": "{count} posição(ões) ativa(s)",
+      "returnChange": "{percent}% de retorno",
+      "acrossPositions": "Em todas as posições"
+    },
+    "allocation": {
+      "title": "Alocação da Carteira"
+    },
+    "positions": {
+      "title": "Suas Posições",
+      "count": "{count} posição",
+      "empty": "Nenhuma posição corresponde ao filtro atual."
+    },
+    "table": {
+      "invoice": "Fatura",
+      "debtor": "Devedor",
+      "invested": "Investido",
+      "expectedReturn": "Retorno Esperado",
+      "yield": "Rendimento",
+      "apr": "APR",
+      "risk": "Risco",
+      "dueDate": "Vencimento",
+      "claim": "Resgatar",
+      "view": "Ver →",
+      "listForSale": "Colocar à venda",
+      "unlist": "Retirar"
+    },
+    "listing": {
+      "success": "Posição colocada à venda"
+    },
+    "activePositions": "Posições Ativas",
+    "allocationRisk": "Alocação por Nível de Risco",
+    "allocationJurisdiction": "Alocação por Jurisdição",
+    "empty": {
+      "title": "Nenhuma posição ainda",
+      "description": "Financie faturas no mercado para começar a construir sua carteira.",
+      "message": "Financie faturas no mercado para construir sua carteira."
+    },
+    "fundTestnet": "Financiar Conta Testnet",
+    "export": {
+      "csv": "Exportar CSV",
+      "pdf": "Exportar PDF",
+      "csvAriaLabel": "Exportar posições como CSV",
+      "pdfAriaLabel": "Exportar posições como PDF",
+      "emptyTooltip": "Nenhuma posição para exportar"
+    }
+  },
+  "transactions": {
+    "csv": {
+      "columns": {
+        "hash": "Hash da transação",
+        "type": "Tipo",
+        "status": "Status",
+        "amount": "Valor",
+        "asset": "Ativo",
+        "date": "Data",
+        "timestampUtc": "Data e hora (UTC, ISO 8601)",
+        "description": "Descrição",
+        "error": "Erro"
+      },
+      "exportFailed": "Não foi possível exportar as transações. Tente novamente."
+    },
+    "title": "Histórico de Transações",
+    "subtitle": "Toda sua atividade on-chain no Kora Protocol",
+    "exportCsv": "Exportar CSV",
+    "clearAll": "Limpar Tudo",
+    "connectTitle": "Conecte sua carteira",
+    "connectDesc": "Conecte para visualizar seu histórico de transações on-chain",
+    "searchPlaceholder": "Buscar por hash, número de fatura ou descrição…",
+    "clearSearch": "Limpar busca",
+    "noResults": "Sem resultados",
+    "noResultsDesc": "Tente ajustar sua busca ou filtros",
+    "filteredFrom": "Filtrado de {total} no total",
+    "types": {
+      "all": "Todos os Tipos",
+      "mint": "Criações",
+      "fund": "Financiamentos",
+      "repay": "Reembolsos",
+      "claim": "Resgates",
+      "mintLabel": "Fatura Criada",
+      "fundLabel": "Fatura Financiada",
+      "repayLabel": "Reembolso",
+      "claimLabel": "Rendimento Resgatado"
+    },
+    "status": {
+      "all": "todos",
+      "confirmed": "confirmado",
+      "failed": "falhou"
+    },
+    "stats": {
+      "total": "Total de Transações",
+      "confirmed": "Confirmadas",
+      "totalVolume": "Volume Total",
+      "invoicesFunded": "Faturas Financiadas",
+      "failed": "{count} com falha",
+      "minted": "{count} criadas"
+    },
+    "empty": {
+      "title": "Nenhuma transação ainda",
+      "description": "Sua atividade on-chain aparecerá aqui depois que você criar tokens, financiar ou reembolsar faturas."
+    },
+    "txCount": "{count} transação",
+    "txCountPlural": "{count} transações",
+    "viewStellar": "Ver no Stellar Expert",
+    "remove": "Remover transação",
+    "listTitle": "Transações",
+    "groups": {
+      "other": "Geral"
+    },
+    "reason": "Motivo:",
+    "searchAria": "Buscar transações",
+    "typeFilterAria": "Filtrar por tipo de transação",
+    "statusFilterAria": "Filtrar por status",
+    "statusLabels": {
+      "confirmed": "Confirmada",
+      "failed": "Falhou",
+      "pending": "Pendente"
+    },
+    "typeLabels": {
+      "mint_invoice": "Criar Fatura",
+      "fund_invoice": "Financiar Fatura",
+      "repay_invoice": "Reembolsar Fatura",
+      "claim_yield": "Reivindicar Rendimento",
+      "transfer": "Transferência",
+      "other": "Transação"
+    },
+    "drawer": {
+      "title": "Transações",
+      "closeAria": "Fechar histórico de transações",
+      "filters": "Filtros",
+      "reset": "Redefinir",
+      "filterByTypeAria": "Filtrar por tipo",
+      "startDatePlaceholder": "Data inicial",
+      "startDateFilterAria": "Filtro de data inicial",
+      "endDatePlaceholder": "Data final",
+      "endDateFilterAria": "Filtro de data final",
+      "emptyTitle": "Nenhuma transação ainda",
+      "emptyDesc": "As transações aparecerão aqui",
+      "noResultsTitle": "Nenhum resultado",
+      "noResultsDesc": "Tente ajustar seus filtros",
+      "export": "Exportar",
+      "exportAria": "Exportar transações para CSV",
+      "clearAria": "Limpar histórico de transações",
+      "clearConfirm": "Limpar todo o histórico de transações? Isso não pode ser desfeito.",
+      "clearConfirmTitle": "Limpar histórico de transações?",
+      "clearConfirmCancel": "Cancelar",
+      "clearConfirmConfirm": "Limpar histórico",
+      "clearCleared": "Histórico de transações limpo",
+      "detailsTitle": "Detalhes da Transação",
+      "closeDetailsAria": "Fechar detalhes da transação",
+      "type": "Tipo",
+      "txHash": "Hash da Transação",
+      "copyHashAria": "Copiar hash",
+      "hashCopied": "Hash copiado",
+      "hashCopyFailed": "Falha ao copiar o hash",
+      "status": "Status",
+      "amount": "Valor",
+      "dateTime": "Data e Hora",
+      "onChainDetails": "Detalhes On-chain",
+      "ledger": "Livro-razão",
+      "feePaid": "Taxa Paga",
+      "confirmedAt": "Confirmado em",
+      "operations": "Operações",
+      "memo": "Memo",
+      "detailsUnavailable": "Detalhes indisponíveis",
+      "description": "Descrição",
+      "error": "Erro",
+      "viewExplorer": "Ver no Explorer"
+    }
+  },
+  "analytics": {
+    "title": "Análise de Carteira",
+    "subtitle": "Visão geral de desempenho da sua carteira de financiamento de faturas",
+    "connectTitle": "Conecte sua carteira",
+    "connectDesc": "Conecte para visualizar a análise da sua carteira",
+    "range": "Período:",
+  "filters": {
+    "all": "Todos",
+    "allRegions": "Todas as regiões",
+    "allCategories": "Todas as categorias",
+    "riskLabel": "Risco:",
+    "regionLabel": "Região:",
+    "categoryLabel": "Categoria:",
+    "periodLabel": "Período:",
+    "clear": "Limpar",
+    "riskTiers": { "AAA": "AAA", "AA": "AA", "A": "A", "BBB": "BBB", "BB": "BB", "B": "B" },
+    "jurisdictions": { "NG": "Nigéria", "KE": "Quênia", "GH": "Gana", "ZA": "África do Sul", "IN": "Índia", "BR": "Brasil" },
+    "categories": { "trade": "Comércio", "services": "Serviços", "manufacturing": "Manufatura", "retail": "Varejo" }
+  },
+  "filterSummary": {
+    "riskTier": "Risco {tier}",
+    "customRange": "intervalo personalizado",
+    "ytd": "ano até agora",
+    "allTime": "todo o período",
+    "lastDays": "últimos {days, plural, one {# dia} other {# dias}}",
+    "allData": "sua carteira",
+    "separator": ", ",
+    "summary": "Dados de {filters} ({period})"
+  },
+  "presets": { "days7": "7 dias", "days30": "30 dias", "days90": "90 dias", "year": "1 ano", "ytd": "Ano até agora", "all": "Todo o período", "custom": "Personalizado", "apply": "Aplicar" },
+  "validation": { "invalidRange": "A data inicial deve ser anterior à data final" },
+  "chartA11y": { "empty": "{title}. Nenhum dado disponível.", "series": "{title}. {count, plural, one {# ponto de dados} other {# pontos de dados}}: {points}.", "distribution": "{title}. {count, plural, one {# segmento} other {# segmentos}}: {segments}.", "segment": "{name}: {value}", "separator": "; ", "variancePoint": "{month}: esperado {expected}, realizado {realized}", "treemapSummary": "{title}. Total de {total} em {count, plural, one {# nível de risco} other {# níveis de risco}}. {groups}.", "treemapGroup": "{group}: {value}, {percent} da carteira, incluindo {children}", "treemapLeaf": "{name} {value} ({percent} do grupo)" },
+  "charts": {
+    "titles": { "portfolio": "Crescimento da carteira", "yield": "Rendimento ao longo do tempo", "risk": "Distribuição de risco", "monthly": "Retornos mensais", "allocation": "Mapa de alocação", "benchmark": "Comparação com referência" },
+    "series": { "value": "Valor", "yield": "Rendimento", "allocation": "Alocação", "return": "Retorno", "portfolio": "Carteira" },
+    "empty": { "portfolio": "Sem dados da carteira", "yield": "Sem dados de rendimento", "risk": "Sem dados de risco", "monthly": "Sem dados de retorno mensal", "allocation": "Sem dados de alocação", "benchmark": "Sem dados de referência" }
+  },
+    "exportPortfolio": "Exportar CSV da Carteira",
+    "exportYield": "Exportar CSV de Rendimentos",
+    "stats": {
+      "totalDeployed": "Total Investido",
+      "totalYield": "Total de Rendimentos Obtidos",
+      "annualisedReturn": "Retorno Anualizado",
+      "defaultRate": "Taxa de Inadimplência",
+      "activePositions": "Posições ativas",
+      "averageApr": "APR média",
+      "acrossFilteredPositions": "Nas posições filtradas",
+      "positionsCount": "{count, plural, one {# posição} other {# posições}}",
+      "return": "retorno de {percent}"
+    },
+    "treemap": {
+      "title": "Alocação por risco e jurisdição",
+      "empty": "Ainda não há dados de alocação",
+      "concentration": "Maior concentração: {group} / {leaf} ({percent})"
+    },
+    "variance": {
+      "title": "Rendimento realizado vs esperado",
+      "expected": "Esperado",
+      "realized": "Realizado",
+      "variance": "Variação",
+      "pending": "{count} posição(ões) ainda ativas — exibidas apenas como esperado",
+      "empty": "Ainda não há posições liquidadas",
+      "export": "Exportar CSV de variação"
+    },
+    "benchmarks": {
+      "riskFree": "Taxa livre de risco",
+      "basket": "TAE da cesta",
+      "disclosure": "Os benchmarks são taxas de referência estáticas configuradas pelo operador, não dados de mercado ao vivo. São exibidos apenas como contexto e não constituem recomendação de investimento."
+    },
+    "digest": {
+      "button": "Resumo em PDF",
+      "title": "Resumo da carteira",
+      "share": "Compartilhar resumo"
+    },
+    "copyLink": "Copiar link filtrado",
+    "linkCopied": "Link copiado",
+    "linkCopyFailed": "Não foi possível copiar o link",
+    "a11y": {
+      "filterJurisdiction": "Filtrar por jurisdição",
+      "filterCategory": "Filtrar por categoria",
+      "clearFilters": "Limpar todos os filtros",
+      "filterChips": "Filtros ativos",
+      "filterChip": "Filtro {label}",
+      "removeFilterChip": "Remover filtro {label}",
+      "filterChipRemoved": "Filtro {label} removido",
+      "filterChipHint": "Use as setas para navegar entre os filtros, Enter para editar e Delete ou Backspace para remover.",
+      "exportPortfolio": "Exportar dados da carteira",
+      "exportYield": "Exportar dados de rendimento",
+      "exportRisk": "Exportar dados de risco",
+      "exportReturn": "Exportar dados de retorno",
+      "exportMonthly": "Exportar dados de retorno mensal",
+      "exportVariance": "Exportar CSV de variação",
+      "exportSellerMetrics": "Exportar métricas de listagem do vendedor como CSV",
+      "sellerMetricsTable": "Tabela de métricas de listagem do vendedor",
+      "downloadDigest": "Baixar resumo da carteira em PDF",
+      "resetFilters": "Redefinir filtros",
+      "exportData": "Exportar dados de {label}",
+      "fromDate": "Data inicial",
+      "toDate": "Data final"
+    }
+  },
+  "repaymentDialog": {
+    "title": "Confirmar Reembolso",
+    "principal": "Principal (captado)",
+    "interest": "Juros devidos",
+    "simulatedFee": "Taxa est. de rede",
+    "simulationError": "Simulação da transação falhou. Não é possível reembolsar.",
+    "total": "Reembolso total",
+    "insufficientBalance": "Saldo de USDC insuficiente. Você precisa de {amount}.",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar Reembolso",
+    "processing": "Processando…"
+  },
+  "cancelDialog": {
+    "title": "Cancelar Fatura",
+    "description": "Esta ação não pode ser desfeita. A fatura será cancelada permanentemente.",
+    "undoTitle": "Cancelamento aguardando",
+    "undoDescription": "O cancelamento ainda não foi enviado. Revise a contagem regressiva e desfaça se necessário.",
+    "undoCountdown": "Enviando cancelamento em {seconds} segundos",
+    "undo": "Desfazer cancelamento",
+    "reasonLabel": "Motivo do cancelamento",
+    "selectReasonPlaceholder": "Selecione um motivo para cancelar",
+    "reasons": {
+      "duplicate_invoice": "Fatura duplicada criada",
+      "debtor_paid_directly": "Devedor pagou diretamente off-chain",
+      "terms_renegotiated": "Termos de financiamento renegociados",
+      "incorrect_amount": "Valor ou detalhes da fatura incorretos",
+      "other": "Outro motivo"
+    },
+    "notesLabel": "Notas adicionais (opcional)",
+    "notesPlaceholder": "Insira notas de conformidade ou suporte...",
+    "reasonRequired": "Por favor selecione um motivo de cancelamento antes de prosseguir",
+    "liveNote": "Nota: A transação on-chain marca o status como cancelado; o motivo é registrado na auditoria.",
+    "partiallyFunded": "Parcialmente Financiada",
+    "partiallyFundedDesc": "Esta fatura tem {amount} em financiamento. O cancelamento não é permitido para faturas parcialmente financiadas.",
+    "effectsTitle": "Efeitos do Cancelamento",
+    "effects": {
+      "markedOnChain": "A fatura será marcada como cancelada on-chain",
+      "removedMarketplace": "Será removida do mercado",
+      "investorsNotified": "Os investidores serão notificados",
+      "ipfsCleanup": "Os arquivos fixados no IPFS serão removidos"
+    },
+    "keepInvoice": "Manter Fatura",
+    "cancelInvoice": "Cancelar Fatura",
+    "cancelling": "Cancelando...",
+    "fields": {
+      "debtor": "Devedor",
+      "invoiceAmount": "Valor da Fatura",
+      "financingAmount": "Valor do Financiamento",
+      "dueDate": "Vencimento",
+      "fundedAmount": "Valor Financiado"
+    }
+  },
+  "txSimulation": {
+    "title": "Pré-visualização da Transação",
+    "subtitle": "Revise as taxas estimadas e o uso de recursos antes de assinar",
+    "estimatedFee": "Taxa Estimada",
+    "feeUsd": "≈ {usd} USD",
+    "resourceUsage": "Uso de Recursos",
+    "cpuInstructions": "Instruções de CPU",
+    "memoryBytes": "Memória",
+    "readBytes": "Bytes Lidos",
+    "writeBytes": "Bytes Escritos",
+    "simulationError": "Erro de Simulação",
+    "simulationErrorDesc": "Esta transação não pode ser executada. Revise o erro abaixo.",
+    "simulationErrorHint": "Nada foi assinado ou enviado. Revise o valor e tente novamente.",
+    "rpcUnavailable": "Serviço de simulação indisponível",
+    "rpcUnavailableDesc": "O RPC da Stellar não respondeu. Verifique o endpoint do RPC ou tente novamente.",
+    "timeout": "A simulação expirou após 10 segundos. Tente novamente.",
+    "simulating": "Simulando transação…",
+    "proceed": "Prosseguir e Assinar",
+    "cancel": "Cancelar",
+    "stroops": "{amount} stroops",
+    "xlm": "{amount} XLM",
+    "instructions": "{count} instruções",
+    "bytes": "{count} bytes",
+    "kb": "{count} KB"
+  },
+  "network": {
+    "serviceUnavailable": "Um serviço da Stellar está indisponível. Tente novamente em instantes.",
+    "operational": "Operacional",
+    "degraded": "Degradado",
+    "down": "Indisponível",
+    "operationalDesc": "Todos os serviços funcionando normalmente",
+    "degradedDesc": "Alguns serviços com atraso",
+    "downDesc": "Serviços indisponíveis",
+    "sorobanRpc": "Soroban RPC",
+    "horizonApi": "API Horizon",
+    "lastChecked": "Última verificação: {time}",
+    "testnet": "Testnet",
+    "mainnet": "Mainnet",
+    "error": "Erro",
+    "offline": "Offline",
+    "offlineDesc": "You're offline. Cached marketplace data may still be available.",
+    "offlineCached": "Offline - showing cached data",
+    "offlineCachedShort": "Cached data",
+    "lastUpdated": "Last updated {time}",
+    "rpcDown": "RPC Down",
+    "rpcDegraded": "RPC Degraded",
+    "statusAriaLabel": "Network status: {status} on {network}",
+    "horizonDegradedToast": "O Horizon está respondendo lentamente",
+    "horizonDownToast": "O Horizon está indisponível",
+    "horizonToastHint": "Saldos e histórico de transações podem estar desatualizados. Tente novamente em alguns minutos."
+  },
+  "offline": {
+    "title": "Você está offline",
+    "subtitle": "O Kora Protocol requer conexão à internet para interagir com a rede Stellar. Verifique sua conexão e tente novamente.",
+    "availableOffline": "Disponível offline",
+    "requiresConnection": "Requer conexão",
+    "cachedListings": "Listagens do mercado visitadas anteriormente",
+    "cachedAssets": "Páginas estáticas e recursos em cache",
+    "walletSigning": "Conexão e assinatura da carteira",
+    "invoiceCreation": "Criação e tokenização de faturas",
+    "liveData": "Dados ao vivo do mercado",
+    "reload": "Tentar Novamente",
+    "browseCached": "Navegar nas listagens em cache",
+    "pendingQueueTitle": "Transações Assinadas Pendentes",
+    "pendingQueueDesc": "Essas transações foram assinadas, mas não puderam ser enviadas. Elas serão repetidas automaticamente quando você se reconectar."
+  },
+  "pendingQueue": {
+    "title": "{count, plural, one {# transação pendente} other {# transações pendentes}}",
+    "emptyState": "Nenhuma transação pendente — todos os envelopes assinados foram enviados.",
+    "retryAll": "Tentar novamente todas",
+    "retryAriaLabel": "Tentar novamente esta transação",
+    "removeAriaLabel": "Descartar esta transação",
+    "offlineAriaLabel": "Aguardando conexão",
+    "listAriaLabel": "Transações assinadas pendentes",
+    "waitingOnline": "Aguardando…",
+    "retrySuccess": "Transação enviada com sucesso",
+    "retryFailed": "Falha no envio — tentará novamente quando estiver online",
+    "removed": "Rascunho removido da fila",
+    "txType": "{type}",
+    "unknownTx": "Transação assinada",
+    "invoiceLabel": "Fatura #{id}",
+    "queuedAt": "Na fila {time}",
+    "attempts": "{count, plural, one {# tentativa} other {# tentativas}}",
+    "statusRetrying": "Tentando novamente",
+    "statusSuccess": "Enviado",
+    "statusError": "Falhou",
+    "statusPending": "Na fila",
+    "badgeAriaLabel": "{count} transação(ões) pendente(s)",
+    "statusExhausted": "Número máximo de tentativas atingido",
+    "retryIn": "Tentar novamente em {seconds}s",
+    "retryExhausted": "Máximo de tentativas atingido",
+    "retryExhaustedDesc": "Esta transação não pôde ser enviada após 5 tentativas. Copie o XDR assinado para reenviar manualmente ou descarte-o.",
+    "copyXdrAriaLabel": "Copiar XDR assinado para a área de transferência",
+    "xdrCopied": "XDR assinado copiado para a área de transferência",
+    "xdrCopyFailed": "Falha ao copiar o XDR"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "A página que você procura não existe ou foi movida.",
+    "goHome": "Ir para o Início",
+    "goBack": "Voltar",
+    "goMarketplace": "Explorar o Mercado",
+    "goSecondary": "Mercado Secundário",
+    "recoveryHint": "A fatura pode ter sido financiada ou removida, ou o link pode estar desatualizado."
+  },
+  "error": {
+    "title": "Algo deu errado",
+    "description": "Ocorreu um erro inesperado. Você pode tentar novamente ou voltar para a página inicial.",
+    "tryAgain": "Tentar Novamente",
+    "goHome": "Ir para o Início",
+    "goMarketplace": "Ir para o Mercado"
+  },
+  "globalError": {
+    "title": "Algo deu errado",
+    "description": "Um erro crítico impediu o carregamento do aplicativo. Recarregue a página para tentar novamente.",
+    "tryAgain": "Tentar Novamente",
+    "reload": "Recarregar página"
+  },
+  "common": {
+    "loading": "Carregando…",
+    "connectWallet": "Conectar Carteira",
+    "skipToContent": "Pular para o conteúdo",
+    "close": "Fechar",
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "done": "Concluído",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "add": "Adicionar",
+    "submit": "Enviar",
+    "retry": "Tentar novamente",
+    "dismiss": "Fechar",
+    "processing": "Processando…",
+    "noResults": "Nenhum resultado para \"{query}\"",
+    "selectOption": "Selecione uma opção...",
+    "selectDate": "Selecione a data...",
+    "searchOptions": "Pesquisar opções..."
+  },
+  "verification": {
+    "title": "Verificar Propriedade da Carteira",
+    "descriptionWithAction": "Para {actionType}, prove que você é dono desta carteira assinando uma mensagem.",
+    "descriptionDefault": "Prove que você é dono desta carteira assinando uma mensagem. Sem transações ou taxas de gas.",
+    "messageToSign": "Mensagem para assinar:",
+    "challengeLabel": "Mensagem de desafio a ser assinada",
+    "sessionExpiresIn": "A sessão expira em {time}",
+    "signAndVerify": "Assinar e Verificar",
+    "verifying": "Verificando…",
+    "cancel": "Cancelar"
+  },
+  "wrongNetwork": {
+    "title": "Rede Incorreta",
+    "message": "Rede Incorreta: Conectado a {current}, mas este aplicativo requer {expected}{passphrase}. Por favor, mude a rede da sua carteira para continuar.",
+    "passphraseMismatch": " (incompatibilidade de frase secreta)",
+    "dismiss": "Fechar aviso de rede incorreta",
+    "fix": "Corrigir",
+    "switchNetwork": "Mudar Rede"
+  },
+  "addressBook": {
+    "title": "Agenda de Endereços",
+    "close": "Fechar",
+    "noSaved": "Nenhum endereço salvo",
+    "noSearchResults": "Nenhum resultado corresponde à sua busca",
+    "addressPlaceholder": "Endereço Stellar (G...)",
+    "labelPlaceholder": "Rótulo (opcional)",
+    "addButton": "Adicionar à Agenda",
+    "addNewContact": "Adicionar Novo Contato",
+    "editLabel": "Rótulo:",
+    "editButton": "Editar",
+    "editContact": "Editar {label}",
+    "deleteButton": "Excluir",
+    "deleteContact": "Excluir {label}",
+    "confirmDelete": "Excluir",
+    "confirmDeleteMessage": "Excluir {label}? Isso não pode ser desfeito.",
+    "cancel": "Cancelar",
+    "saveEdit": "Salvar",
+    "cancelEdit": "Cancelar",
+    "invalidAddress": "Formato de endereço Stellar inválido",
+    "savedCount": "{count} contato salvo",
+    "savedCount_plural": "{count} contatos salvos",
+    "searchPlaceholder": "Buscar por endereço ou rótulo…",
+    "clearSearch": "Limpar busca",
+    "expandAll": "Expandir tudo",
+    "collapseAll": "Recolher tudo",
+    "showingResults": "Mostrando {shown} de {total}",
+    "savedContacts": "Contatos salvos",
+    "addressCopied": "Endereço copiado para a área de transferência",
+    "copyAddress": "Copiar endereço",
+    "select": "Selecionar",
+    "selectContact": "Selecionar {label}",
+    "footerHint": "Os contatos são salvos localmente no seu navegador.",
+    "pickContact": "Escolher um contato salvo",
+    "noContacts": "Nenhum contato salvo ainda",
+    "pickFromAddressBook": "Escolher da Agenda",
+    "verifiedLabel": "Etiqueta verificada com assinatura",
+    "unverifiedLabel": "Etiqueta não verificada: assinatura ausente ou inválida",
+    "signLabel": "Sign label for {label}",
+    "labelSigned": "Label signed successfully",
+    "signFailed": "Failed to sign label"
+  },
+  "installPrompt": {
+    "ariaLabel": "Instalar aplicativo Kora Protocol",
+    "iconAlt": "Ícone do Kora Protocol",
+    "addToHomeScreen": "Adicionar à Tela Inicial",
+    "description": "Instale o Kora para acesso mais rápido e suporte offline.",
+    "dismissLabel": "Fechar aviso de instalação",
+    "install": "Instalar",
+    "notNow": "Agora não"
+  },
+  "changelog": {
+    "latestBadge": "Mais Recente",
+    "noDetails": "Sem detalhes disponíveis.",
+    "loading": "Carregando notas da versão…",
+    "whatsNew": "O que há de novo",
+    "latestVersion": "Você está na versão mais recente.",
+    "gotIt": "Entendi"
+  },
+  "settings": {
+    "error": {
+      "title": "Não foi possível carregar as configurações",
+      "description": "Algo deu errado ao carregar suas configurações. Tente novamente."
+    },
+    "title": "Configurações",
+    "subtitle": "Gerencie as preferências de notificação e o tour do produto.",
+    "connectTitle": "Conecte sua carteira",
+    "connectDesc": "As configurações são salvas por carteira. Conecte-se para ver e alterar suas preferências.",
+    "connectCta": "Conectar carteira",
+    "navLabel": "Configurações",
+    "openFull": "Abrir configurações completas",
+    "transfer": {
+      "title": "Exportar e importar preferências",
+      "description": "Faça backup das suas configurações e catálogo de endereços como um arquivo criptografado. Você precisará da mesma senha para importá-lo.",
+      "passphrase": "Senha",
+      "passphraseHint": "Pelo menos {min} caracteres. Nunca é armazenada nem enviada.",
+      "export": "Exportar criptografado",
+      "import": "Importar arquivo",
+      "exported": "Preferências exportadas.",
+      "exportFailed": "Não foi possível exportar as preferências.",
+      "imported": "Preferências importadas.",
+      "importFailed": "Não foi possível importar. Verifique o arquivo e a senha."
+    },
+    "notifications": {
+      "sectionTitle": "Preferências de Notificação",
+      "sectionDesc": "Controle quais alertas aparecem durante seu fluxo de trabalho.",
+      "maturityReminder": {
+        "label": "Lembretes de Vencimento",
+        "description": "Lembrar antes da data de vencimento da fatura."
+      },
+      "quietHours": {
+        "label": "Horário de silêncio",
+        "description": "Pausar lembretes de vencimento durante o horário escolhido.",
+        "enableLabel": "Ativar horário de silêncio",
+        "enableDesc": "Os lembretes de vencimento serão adiados até o fim do horário de silêncio.",
+        "startLabel": "Início",
+        "endLabel": "Fim",
+        "startAria": "Hora de início do horário de silêncio",
+        "endAria": "Hora de término do horário de silêncio",
+        "timezoneNote": "Usa o fuso horário do seu navegador: {timezone}.",
+        "invalidRange": "O horário de término deve ser diferente do horário de início.",
+        "overnightHint": "O horário de silêncio atravessa a meia-noite.",
+        "deferredNotice": "Um lembrete de vencimento foi adiado até o fim do horário de silêncio."
+      },
+      "fundingAlerts": {
+        "label": "Alertas de Financiamento",
+        "description": "Notificar quando sua fatura atingir marcos de financiamento."
+      },
+      "repaymentAlerts": {
+        "label": "Alertas de Reembolso",
+        "description": "Notificar quando o reembolso estiver próximo ou concluído."
+      },
+      "reminderTiming": {
+        "label": "Momento do lembrete",
+        "description": "Escolha quando alertar antes da data de vencimento.",
+        "day1": "1 dia antes do vencimento",
+        "day3": "3 dias antes do vencimento",
+        "day7": "7 dias antes do vencimento"
+      },
+      "resetDefaults": "Restaurar padrões",
+      "toggleAriaLabel": "Alternar {label}",
+      "quietHours": {
+        "label": "Horas de Silêncio",
+        "description": "Silencie os lembretes de vencimento durante os horários definidos.",
+        "toggleAriaLabel": "Alternar horas de silêncio",
+        "startLabel": "De",
+        "endLabel": "Até",
+        "hint": "Os lembretes são silenciados das {start} às {end}."
+      },
+      "tourSection": {
+        "title": "Tour de Integração",
+        "status": "Status:",
+        "step": "Etapa {count}"
+      },
+      "shortcutsSection": {
+        "title": "Atalhos de Teclado",
+        "description": "Ative atalhos de teclado globais para navegação mais rápida.",
+        "enableLabel": "Ativar atalhos",
+        "enableDesc": "Pressione {key} para ver todos os atalhos.",
+        "toggleAriaLabel": "Alternar atalhos de teclado"
+      },
+      "diagnosticsSection": {
+        "title": "Diagnósticos de Suporte",
+        "description": "Exporte um instantâneo redatado de sessão de carteira com estado de rede e feature flags.",
+        "exportButton": "Exportar JSON de diagnósticos",
+        "importButton": "Importar diagnósticos",
+        "exportNote": "A exportação inclui provedor, rede, flags de sessão e feature flags. Nenhum segredo, frase-semente, JWT ou endereço completo é incluído.",
+        "importSuccess": "Diagnósticos importados para depuração local.",
+        "importFailed": "Falha ao importar diagnósticos."
+      }
+    }
+  },
+  "shortcuts": {
+    "title": "Atalhos de Teclado",
+    "closeLabel": "Fechar referência de atalhos",
+    "hint": "Pressione {key} a qualquer momento para abrir esta referência. Os atalhos podem ser desativados em {settings}.",
+    "hintKey": "?",
+    "hintSettings": "Configurações de Notificação",
+    "navigate": "navegar",
+    "select": "selecionar",
+    "close": "fechar",
+    "searchPlaceholder": "Pesquisar atalhos",
+    "searchAriaLabel": "Pesquisar atalhos"
+  },
+  "commandPalette": {
+    "ariaLabel": "Paleta de comandos",
+    "searchPlaceholder": "Pesquisar páginas, faturas, ações…",
+    "searchLabel": "Pesquisa da paleta de comandos",
+    "clearSearch": "Limpar pesquisa",
+    "noResults": "Nenhum resultado para \"{query}\"",
+    "recentLabel": "Recente",
+    "pagesLabel": "Páginas",
+    "invoicesLabel": "Faturas",
+    "actionsLabel": "Ações",
+    "connectWallet": "Conectar Carteira",
+    "createInvoice": "Criar Fatura",
+    "navigate": "navegar",
+    "select": "selecionar",
+    "close": "fechar",
+    "disconnectWallet": "Desconectar Carteira",
+    "shortcuts": "Atalhos",
+    "resultsLabel": "Resultados de comandos",
+    "pageMarketplace": "Mercado",
+    "pageSecondary": "Mercado Secundário",
+    "pageInvest": "Painel do Investidor",
+    "pageSme": "Minhas Faturas",
+    "pageTransactions": "Histórico de Transações",
+    "pageAnalytics": "Analítica",
+    "synonyms": [
+      "conectar carteira",
+      "criar fatura",
+      "desconectar carteira",
+      "atalhos",
+      "atalhos de teclado"
+    ]
+  },
+  "feedback": {
+    "sendFeedback": "Enviar Feedback",
+    "title": "Feedback",
+    "openLabel": "Abrir formulário de feedback",
+    "closeLabel": "Fechar formulário de feedback",
+    "ariaLabel": "Formulário de feedback",
+    "typeLabel": "Tipo",
+    "fieldTitle": "Título",
+    "fieldTitleRequired": "Título *",
+    "fieldTitlePlaceholder": "Resumo breve…",
+    "fieldDescription": "Descrição",
+    "fieldDescriptionRequired": "Descrição *",
+    "fieldDescriptionPlaceholder": "Descreva o problema ou ideia em detalhes…",
+    "screenshotLabel": "Captura de tela (opcional)",
+    "captureScreen": "Capturar tela",
+    "uploadImage": "Enviar imagem",
+    "screenshotAlt": "Pré-visualização da captura de tela anexada",
+    "removeScreenshot": "Remover captura de tela",
+    "contextNote": "Sua URL atual, informações do navegador{wallet} serão incluídas automaticamente.",
+    "contextWallet": " e endereço da carteira",
+    "cancel": "Cancelar",
+    "submit": "Enviar",
+    "successMessage": "Feedback enviado — obrigado por ajudar a melhorar o Kora!",
+    "submitFailed": "Falha ao enviar feedback",
+    "submissionFailed": "Falha no envio",
+    "invalidImageType": "Por favor, envie um arquivo de imagem",
+    "imageTooLarge": "A captura de tela deve ter menos de 5 MB"
+  },
+  "onboarding": {
+    "step": "Passo {current} de {total}",
+    "skipTour": "Pular tour",
+    "skipLabel": "Pular tour de integração",
+    "back": "Voltar",
+    "next": "Próximo",
+    "finish": "Concluir",
+    "steps": {
+      "findOpportunityTitle": "Encontre a oportunidade certa",
+      "findOpportunityBody": "Pesquise por devedor, número de fatura ou jurisdição para filtrar o mercado.",
+      "reviewDetailsTitle": "Revise os detalhes da fatura",
+      "reviewDetailsBody": "Cada cartão resume o valor, retorno, nível de risco, progresso do financiamento e vencimento.",
+      "fundInvoiceTitle": "Financie uma fatura",
+      "fundInvoiceBody": "Abra uma listagem elegível pela sua ação de financiamento quando estiver pronto para investir.",
+      "trackPortfolioTitle": "Acompanhe sua carteira",
+      "trackPortfolioBody": "Use o painel do investidor para monitorar posições, reembolsos e rendimentos obtidos.",
+      "viewAnalyticsTitle": "Explore portfolio analytics",
+      "viewAnalyticsBody": "Dive into charts, yield projections, vintage cohorts, and export your full portfolio data from the Analytics page."
+    }
+  },
+  "invoiceCard": {
+    "expired": "Vencida",
+    "financing": "Financiamento {amount}",
+    "aprLabel": "APR",
+    "tenorLabel": "Prazo",
+    "investorsLabel": "Investidores",
+    "tenorDays": "{count}d",
+    "maturityLabel": "Vencimento",
+    "overdue": "Vencida",
+    "fundInvoice": "Financiar Fatura",
+    "addToCompare": "Adicionar {debtor} à comparação",
+    "removeFromCompare": "Remover {debtor} da comparação",
+    "comparisonFull": "Lista de comparação cheia (máx. {max})",
+    "addToCompareButton": "Adicionar à Comparação",
+    "removeFromCompareButton": "Remover da Comparação",
+    "viewDetails": "Ver Detalhes"
+  },
+  "transactionToast": {
+    "doNotClose": "Não feche esta janela",
+    "txLabel": "Tx:",
+    "retryLabel": "Repetir transação",
+    "dismissLabel": "Fechar erro",
+    "retrySignatureLabel": "Repetir assinatura",
+    "dismissSignatureLabel": "Fechar",
+    "signatureTimeout": "Tempo de assinatura esgotado",
+    "signatureTimeoutDesc": "O popup da carteira não foi assinado a tempo. Você pode tentar novamente sem reconstruir.",
+    "warningRetryLabel": "Tentar novamente",
+    "warningDismissLabel": "Fechar"
+  },
+  "amendment": {
+    "title": "Corrigir Metadados da Fatura",
+    "formAriaLabel": "Formulário de correção de fatura",
+    "eligibleFields": "Você pode corrigir a descrição e a categoria. Os termos financeiros não podem ser alterados após a publicação.",
+    "descriptionLabel": "Descrição / Memo",
+    "descriptionPlaceholder": "Descrição ou memo atualizado para a fatura…",
+    "categoryLabel": "Categoria do setor",
+    "lockedFieldsNotice": "O valor, taxa de desconto, data de vencimento e número da fatura estão bloqueados para proteger os investidores.",
+    "submit": "Enviar Correção",
+    "submitting": "Enviando…",
+    "cancel": "Cancelar",
+    "noChanges": "Nenhum campo foi alterado. Atualize pelo menos um campo antes de enviar.",
+    "unknownError": "Ocorreu um erro inesperado. Por favor, tente novamente.",
+    "successTitle": "Correção enviada",
+    "successDesc": "Os metadados foram atualizados. O novo CID está ativo no IPFS.",
+    "newCid": "Novo CID",
+    "blockedTitle": "Correção não permitida"
+  },
+  "statusTransition": {
+    "confirmTitle": "Confirmar: {label}",
+    "confirmBody": "A fatura {invoiceNumber} será movida de {from} para {to}.",
+    "onChainWarning": "Esta ação é registrada na blockchain e não pode ser revertida.",
+    "goBack": "Voltar",
+    "confirm": "Confirmar",
+    "processing": "Processando…",
+    "illegalTransitionTitle": "Transição de status não permitida",
+    "illegalTransitionBody": "A fatura {invoiceNumber} não pode passar de {from} para {to}.",
+    "illegalTransitionSupportCode": "Código de suporte: {code}",
+    "illegalTransitionHint": "Informe este código ao suporte para que possamos ajudar mais rápido.",
+    "copySupportCode": "Copiar código de suporte",
+    "supportCodeCopied": "Código de suporte copiado",
+    "supportCodeCopyFailed": "Não foi possível copiar o código de suporte",
+    "dismiss": "Fechar"
+  },
+  "batchToolbar": {
+    "invoicesSelected": "{count} Faturas Selecionadas",
+    "percentCompleted": "{percent}% concluído",
+    "selectBulkActions": "Selecione ações para executar em lote",
+    "exportCsv": "Exportar CSV",
+    "cancelInvoices": "Cancelar Faturas",
+    "processing": "Processando...",
+    "resultTotal": "Total",
+    "resultSuccess": "Sucesso",
+    "resultFailed": "Falhou",
+    "failureDetails": "Detalhes das Falhas",
+    "batchComplete": "Operação em lote concluída. {success} faturas foram processadas com sucesso.",
+    "batchPartialFail": " Algumas operações falharam e podem exigir intervenção manual.",
+    "done": "Concluído"
+  },
+  "shareInvoice": {
+    "shareButton": "Compartilhar",
+    "shareLabel": "Compartilhar fatura",
+    "copyLink": "Copiar link",
+    "linkCopied": "Link copiado",
+    "shareOnX": "Compartilhar no X",
+    "shareOnLinkedIn": "LinkedIn",
+    "qrCodeLabel": "Código QR",
+    "qrCodeAlt": "Código QR para o link da fatura compartilhada",
+    "linkCopiedToast": "Link copiado",
+    "unableToCopy": "Não foi possível copiar o link",
+    "sharedSuccessfully": "Compartilhado com sucesso",
+    "defaultInvoiceTitle": "Fatura",
+    "recipientLabel": "Destinatário:",
+    "defaultShareTitle": "Oportunidade de financiamento de fatura na Kora",
+    "defaultShareText": "Veja esta oportunidade de financiamento de fatura na Kora.",
+    "defaultTweetSummary": "Fatura listada na Kora"
+  },
+  "copyButton": {
+    "copyAriaLabel": "Copiar",
+    "copiedAriaLabel": "Copiado",
+    "copyTooltip": "Copiar",
+    "copiedTooltip": "Copiado!"
+  },
+  "contractEvents": {
+    "invoiceFunded": "Fatura Financiada",
+    "invoiceFundedDesc": "{amount} investido · Fatura #{tokenId}",
+    "invoiceRepaid": "Fatura Reembolsada",
+    "invoiceRepaidDesc": "A fatura #{tokenId} foi totalmente reembolsada",
+    "invoiceCancelled": "Fatura Cancelada",
+    "invoiceCancelledDesc": "A fatura #{tokenId} foi cancelada"
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "English",
+    "es": "Español",
+    "ar": "العربية",
+    "pt-BR": "Português (BR)",
+    "switchTo": "Mudar para {lang}"
+  },
+  "validation": {
+    "invoiceNumber": {
+      "required": "O número da fatura é obrigatório",
+      "invalid": "O número da fatura deve conter apenas caracteres alfanuméricos e hifens"
+    },
+    "debtorName": {
+      "required": "O nome do devedor é obrigatório",
+      "minLength": "O nome do devedor deve ter pelo menos 2 caracteres"
+    },
+    "debtorAddress": {
+      "required": "O endereço do devedor é obrigatório",
+      "minLength": "O endereço do devedor deve ter pelo menos 5 caracteres"
+    },
+    "amount": {
+      "positive": "O valor deve ser positivo",
+      "min": "Mínimo $100 USDC"
+    },
+    "dueDate": {
+      "required": "A data de vencimento é obrigatória",
+      "afterIssueDate": "A data de vencimento deve ser posterior à data de emissão"
+    },
+    "description": {
+      "maxLength": "A descrição não pode exceder 200 caracteres"
+    },
+    "discountRate": {
+      "min": "Mín 0,5%",
+      "max": "Máx 20%"
+    },
+    "minInvestment": {
+      "positive": "O investimento mínimo deve ser positivo",
+      "min": "Mín $100",
+      "exceedsAmount": "O investimento mínimo não pode exceder o valor total da fatura"
+    },
+    "listingExpiryDate": {
+      "required": "A data de expiração da listagem é obrigatória",
+      "beforeDueDate": "A data de expiração da listagem deve ser estritamente anterior à data de vencimento"
+    },
+    "file": {
+      "required": "O arquivo é obrigatório",
+      "type": "Apenas arquivos PDF são permitidos",
+      "size": "O tamanho do arquivo não deve exceder 10MB"
+    },
+    "fundingAmount": {
+      "minInvestment": "O valor do financiamento deve ser pelo menos o valor mínimo de investimento",
+      "exceedsCapacity": "O valor do financiamento não pode exceder a capacidade restante"
+    },
+    "repayment": {
+      "exactMatch": "O valor do reembolso deve corresponder exatamente ao saldo pendente"
+    },
+    "userProfile": {
+      "nameMinLength": "O nome deve ter pelo menos 2 caracteres",
+      "emailInvalid": "Endereço de e-mail inválido",
+      "companyNameMinLength": "O nome da empresa deve ter pelo menos 2 caracteres",
+      "walletAddressInvalid": "Formato de chave pública Stellar inválido"
+    }
+  },
+  "secondaryFees": {
+    "title": "Tabela de taxas",
+    "subtitle": "Todas as taxas são exibidas antes da confirmação.",
+    "subtotal": "Preço da posição",
+    "protocolFee": "Taxa do protocolo ({rate})",
+    "marketFee": "Taxa do mercado ({rate})",
+    "totalFees": "Taxas totais ({rate})",
+    "total": "Total a pagar",
+    "noFees": "Esta aquisição não possui taxas.",
+    "listingNote": "O comprador paga {rate} em taxas sobre o preço pedido.",
+    "protocolFeeAria": "O que é a taxa do protocolo?",
+    "marketFeeAria": "O que é a taxa do mercado?",
+    "totalFeeAria": "Como o total é calculado",
+    "protocolFeeTooltip": "Uma taxa do protocolo de {rate} financia os contratos Soroban da Kora que mantêm esta negociação em custódia.",
+    "marketFeeTooltip": "Uma taxa do mercado de {rate} vai para a plataforma que lista esta fatura.",
+    "totalFeeTooltip": "O preço da posição mais {fees} em taxas. Você paga {total}.",
+    "tooltipTriggerLabel": "Ver detalhamento de taxas"
+  },
+  "concentrationRisk": {
+    "title": "Risco de concentração",
+    "debtor": "{name} representa {percent}% da sua carteira",
+    "jurisdiction": "{name} representa {percent}% da sua carteira",
+    "riskTier": "O nível {name} representa {percent}% da sua carteira",
+    "thresholdNote": "Acima do seu limite de alerta de {threshold}%.",
+    "dismiss": "Dispensar",
+    "snoozeDay": "Adiar 1 dia",
+    "snoozeWeek": "Adiar 1 semana",
+    "diversifyCta": "Encontrar opções de diversificação",
+    "settings": "Ajustar limites",
+    "critical": "Crítico",
+    "warning": "Aviso",
+    "thresholdsTitle": "Limites de concentração",
+    "thresholdsDescription": "Sinalize sua carteira quando um único devedor, jurisdição ou nível de risco exceder estas proporções do seu valor.",
+    "dimensions": {
+      "debtor": "Devedor único",
+      "jurisdiction": "Jurisdição única",
+      "riskTier": "Nível de risco único"
+    },
+    "dimensionHints": {
+      "debtor": "Alerta quando um devedor exceder esta proporção da sua carteira.",
+      "jurisdiction": "Alerta quando uma jurisdição exceder esta proporção da sua carteira.",
+      "riskTier": "Alerta quando um nível de risco exceder esta proporção da sua carteira."
+    },
+    "sliderAria": "Controle deslizante do limite: {dimension}",
+    "percentageAria": "Percentual do limite: {dimension}",
+    "resetToDefaults": "Restaurar padrões"
+  },
+  "vintageCohorts": {
+    "title": "Safras por mês",
+    "subtitle": "Posições agrupadas pelo mês em que foram financiadas.",
+    "month": "Safra",
+    "positions": "Posições",
+    "invested": "Investido",
+    "weightedApr": "APR ponderada",
+    "defaultRate": "Taxa de inadimplência",
+    "empty": "Nenhuma posição financiada neste mês",
+    "noData": "Ainda não há posições financiadas para agrupar.",
+    "export": "Exportar safras"
+  },
+  "secondary": {
+    "filters": {
+      "tenor": {
+        "all": "Todos os Prazos",
+        "0-30": "0 - 30 dias",
+        "31-60": "31 - 60 dias",
+        "61-90": "61 - 90 dias",
+        "90+": "90+ dias"
+      },
+      "yield": {
+        "0": "Qualquer Rendimento",
+        "5": "5%+ de Rendimento",
+        "10": "10%+ de Rendimento",
+        "15": "15%+ de Rendimento"
+      }
+    }
+  },
+  "killSwitch": {
+    "title": "As ações estão pausadas temporariamente",
+    "description": "Esta ação está desativada nesta implantação. Tente novamente mais tarde."
+  },
+  "secondaryMarket": {
+    "title": "Mercado Secundário",
+    "badge": "Posições Transferíveis P2P",
+    "subtitle": "Navegue e adquira posições ativas de investidores com rendimentos competitivos antes do vencimento.",
+    "shareView": "Compartilhar Visualização",
+    "copied": "Copiado!",
+    "copyAria": "Copiar URL compartilhável para os filtros atuais",
+    "searchPlaceholder": "Buscar por devedor, número da fatura, categoria...",
+    "searchAria": "Buscar ofertas no mercado secundário",
+    "tenorAria": "Filtrar por prazo restante",
+    "yieldAria": "Filtrar por rendimento mínimo",
+    "sellerPlaceholder": "Endereço G do vendedor...",
+    "sellerAria": "Filtrar por endereço do vendedor",
+    "reset": "Redefinir",
+    "resetAria": "Redefinir todos os filtros",
+    "filterPositions": "Filtrar Posições",
+    "active": "Ativo",
+    "mobileTenorLabel": "Prazo Restante",
+    "mobileYieldLabel": "Rendimento Mínimo",
+    "mobileSellerLabel": "Endereço do Vendedor",
+    "applyFilters": "Aplicar Filtros",
+    "bottomSheetTitle": "Filtrar Posições Secundárias",
+    "emptyTitle": "Nenhuma Posição Transferível Encontrada",
+    "emptyDesc": "Nenhuma oferta no mercado secundário corresponde aos seus critérios. Tente ampliar seus requisitos de prazo ou rendimento.",
+    "clearFilters": "Limpar Todos os Filtros",
+    "disabledTitle": "Mercado Secundário Desativado",
+    "disabledDesc": "O mercado secundário está indisponível no momento ou desativado para manutenção. Volte a conferir mais tarde ou explore o mercado principal.",
+    "exploreMarketplace": "Explorar Mercado",
+    "yieldBadge": "+{yield}% Rendimento",
+    "staleBadge": "Posição já transferida — oferta indisponível",
+    "askPrice": "Preço Pedido",
+    "expectedReturn": "Retorno Esperado",
+    "remainingTenor": "Prazo Restante",
+    "daysRemaining": "{days} dias restantes",
+    "listingExpires": "Oferta Expira",
+    "expired": "(Expirado)",
+    "impliedDiscount": "Desconto Implícito",
+    "sellerAddress": "Endereço do Vendedor",
+    "acquirePosition": "Adquirir Posição",
+    "connectWalletToAcquire": "Conectar Carteira para Adquirir",
+    "connectWalletDescription": "Conecte sua carteira primeiro.",
+    "acceptTransfer": "Aceitar Transferência",
+    "listingAria": "Oferta secundária para {invoiceNumber}",
+    "listingAriaStale": "Oferta secundária para {invoiceNumber} — indisponível, posição transferida",
+    "acceptDialog": {
+      "title": "Aceitar Transferência de Posição",
+      "description": "Revise os detalhes da posição antes de aceitar esta transferência no mercado secundário.",
+      "positionLabel": "Posição",
+      "expectedReturn": "Retorno Esperado",
+      "positionDetails": "Detalhes da Posição",
+      "remainingTenor": "Prazo Restante",
+      "fromAddress": "Endereço de Origem",
+      "notImplementedTitle": "Ainda Não Disponível",
+      "notImplementedHint": "A aceitação pelo comprador ainda não está disponível on-chain — volte a tentar quando esse caminho do contrato estiver disponível.",
+      "cancel": "Cancelar",
+      "confirmAccept": "Aceitar Transferência",
+      "pending": "Processando…"
+    },
+    "acquireDialog": {
+      "title": "Confirmar Aquisição",
+      "description": "Revise os detalhes da posição antes de adquiri-la no mercado secundário.",
+      "positionLabel": "Posição",
+      "askPrice": "Preço Pedido",
+      "expectedReturn": "Retorno Esperado",
+      "impliedDiscount": "Desconto implícito",
+      "discountNote": "O comprador recebe um desconto em relação ao retorno esperado.",
+      "premiumNote": "Você está pedindo acima do retorno esperado (ágio).",
+      "extremeAlert": "Alerta de Preço Extremo",
+      "priceWarning": "Aviso de Preço",
+      "extremeDiscountMsg": "Desconto extremo detectado: esta posição está com preço significativamente abaixo do retorno esperado.",
+      "extremePremiumMsg": "Ágio extremo detectado: esta posição está com preço significativamente acima do retorno esperado.",
+      "warningDiscountMsg": "Aviso: desconto significativo detectado.",
+      "warningPremiumMsg": "Aviso: ágio significativo detectado.",
+      "positionDetails": "Detalhes da Posição",
+      "remainingTenor": "Prazo Restante",
+      "sellerAddress": "Endereço do Vendedor",
+      "riskTier": "Nível de Risco",
+      "riskScore": "Pontuação de Risco: {score}",
+      "cancel": "Cancelar",
+      "confirmAcquire": "Confirmar Aquisição",
+      "connectWallet": "Conectar Carteira",
+      "kycRequired": "Verificação KYC Necessária",
+      "kycDesc": "Aquisições acima do limite regulatório exigem verificação KYC."
+    }
+  },
+  "footer": {
+    "keyboardShortcuts": "Atalhos de Teclado",
+    "changelog": "Registro de Alterações",
+    "openShortcutsLabel": "Abrir referência de atalhos de teclado",
+    "openChangelogLabel": "Abrir registro de alterações",
+    "openChangelogUnreadLabel": "Abrir registro de alterações (nova versão disponível)",
+    "copyright": "© {year} Kora Protocol"
+  },
+  "yieldProjection": {
+    "exportSuccess": "Projeção exportada como PNG",
+    "exportError": "Falha ao exportar o gráfico"
+  },
+  "pagination": {
+    "navAria": "Paginação",
+    "pageSizeAria": "Opções de tamanho de página",
+    "previousPage": "Página anterior",
+    "nextPage": "Próxima página",
+    "goToPage": "Ir para a página {page}"
+  },
+  "dataTable": {
+    "selectAllAria": "Selecionar todas as linhas desta página",
+    "selectRowAria": "Selecionar linha {id}",
+    "sortByAria": "Ordenar por {column}",
+    "openDetailsAria": "Abrir detalhes de {id}",
+    "selectAllOnPage": "Selecionar tudo na página",
+    "noData": "Nenhum dado para exibir"
+  },
+  "portfolioDonut": {
+    "title": "Composição do portfólio",
+    "byRiskTier": "Por nível de risco",
+    "byJurisdiction": "Por jurisdição",
+    "byCategory": "Por categoria",
+    "dimensions": {
+      "riskTier": "Nível de risco",
+      "jurisdiction": "Jurisdição",
+      "category": "Categoria"
+    },
+    "chartAria": "Gráfico de rosca {title}",
+    "legendAria": "Legenda de {dimension}",
+    "legendItemAria": "Explorar o marketplace filtrado por {name}: {percent}",
+    "filteringBy": "Filtrando o marketplace por <strong>{dimension}</strong>: {value}",
+    "clearFilter": "Limpar filtro"
+  },
+  "kyc": {
+    "title": "Verificação KYC com Synaps",
+    "description": "Verifique sua identidade com a Synaps para desbloquear limites de investimento maiores.",
+    "intro": {
+      "body": "Para cumprir os padrões regulatórios globais, você precisa verificar sua identidade. O processo de verificação é conduzido com segurança pela Synaps e leva cerca de 2 minutos.",
+      "requirementsTitle": "O que você vai precisar:",
+      "requirementId": "Documento de identidade oficial ou passaporte",
+      "requirementSelfie": "Uma selfie nítida",
+      "requirementAddress": "Comprovante de endereço (para limites de nível superior)",
+      "start": "Iniciar verificação"
+    },
+    "upload": {
+      "docTypeLabel": "Selecione o tipo de documento:",
+      "passport": "Passaporte",
+      "idCard": "Carteira de identidade",
+      "dropzone": "Arraste e solte seu documento aqui ou clique para procurar",
+      "dropzoneHint": "Aceita PDF, JPG ou PNG de até 10 MB",
+      "back": "Voltar",
+      "verifySuccess": "Verificar (sucesso)",
+      "verifyFail": "Verificar (falha)"
+    },
+    "verifying": {
+      "title": "Verificando documentos",
+      "body": "As verificações automáticas da Synaps estão analisando seu documento e consultando bases de dados de conformidade..."
+    },
+    "success": {
+      "title": "Identidade verificada com sucesso!",
+      "body": "Obrigado! Seu status KYC agora está verificado. Os limites de investimento da sua conta foram ampliados.",
+      "continue": "Continuar"
+    },
+    "failed": {
+      "title": "Falha na verificação",
+      "body": "A Synaps não conseguiu verificar seu documento automaticamente. Certifique-se de que a imagem do documento esteja nítida, sem cortes e com todos os dados visíveis.",
+      "retry": "Tentar novamente"
+    }
+  },
+  "pwa": {
+    "manifest": {
+      "shortcuts": {
+        "marketplace": {
+          "shortName": "Mercado",
+          "description": "Explorar as faturas listadas"
+        },
+        "createInvoice": {
+          "shortName": "Criar",
+          "description": "Tokenizar uma nova fatura"
+        }
+      },
+      "screenshots": {
+        "wide": "Mercado do Kora Protocol",
+        "narrow": "Kora Protocol no celular"
+      }
+    }
+  },
+  "ui": {
+    "select": {
+      "loading": "Carregando opções…",
+      "optionsLoaded": "{count, plural, =0 {Nenhuma opção disponível} one {# opção disponível} other {# opções disponíveis}}",
+      "loadError": "Não foi possível carregar as opções"
+    }
+  },
+  "featureFlags": {
+    "featureDisabled": "Este recurso está desativado no momento ({flag})."
+  }
+}

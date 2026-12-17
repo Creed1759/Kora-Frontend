@@ -1,259 +1,351 @@
 "use client";
 
+import { useCallback, useMemo, useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Store, TrendingUp, DollarSign, BarChart3, Clock } from "lucide-react";
+import { Store, TrendingUp, DollarSign, BarChart3, Clock, AlertTriangle, Tag, Download, FileText } from "lucide-react";
+import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { StatCard } from "@/components/ui/stat-card";
-import { Progress } from "@/components/ui/progress";
-import dynamic from "next/dynamic";
-const DataTable = dynamic(() => import("@/components/ui/data-table").then((m) => m.DataTable), {
-  ssr: false,
-  loading: () => <div className="h-48 rounded bg-zinc-900/40" />,
-});
 import { useWallet } from "@/hooks/useWallet";
-import { useUIStore } from "@/store";
+import { useFormatters } from "@/hooks/useFormatters";
+import { useUIStore, useInvoiceStore, usePositionListingStore, DEFAULT_FILTERS } from "@/store";
 import { usePositions } from "@/hooks/usePositions";
 import { useTransaction } from "@/hooks/useTransaction";
+import { useTxSimulation } from "@/hooks/useTxSimulation";
+import { useVerifiedAction } from "@/hooks/useVerifiedAction";
+import { useToast } from "@/hooks/useToast";
+import { useTranslations } from "next-intl";
+import { TxSimulationPreview } from "@/components/invoice/TxSimulationPreview";
 import { prepareClaimPosition } from "@/services/invoiceService";
-import { MOCK_INVOICES } from "@/services/mockData";
-import { RiskBadge } from "@/components/ui/badge";
+import { ListPositionDialog } from "@/components/invoice/ListPositionDialog";
+import type { DonutFilter } from "@/components/dashboard/PortfolioDonut";
+import type { ConcentrationRiskAlertsProps } from "@/components/analytics/ConcentrationRiskAlerts";
+import type { SellerAnalyticsDashboardProps } from "@/components/analytics/SellerAnalyticsDashboard";
 import {
-  formatCurrency,
-  formatDate,
-  formatApr,
+  marketplacePathForAllocation,
+  allocationToMarketplaceFilters,
+} from "@/lib/portfolioAllocation";
+import {
   RISK_TIER_COLORS,
   cn,
 } from "@/lib/utils";
-import type { ColumnDef } from "@/types/table";
+import type { InvestorPosition, InvoicePosition } from "@/types/invoice";
+import { computeImpliedDiscount } from "@/types/invoice";
+import type { ColumnDef, DataTableProps } from "@/types/table";
+import { InvestorDashboardSkeleton } from "@/components/ui/skeleton";
+import { KycStatusCard } from "@/components/dashboard/KycStatusCard";
+import { StaleDataBadge } from "@/components/layout/StaleDataBadge";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
+import EmptyState from "@/components/ui/EmptyState";
+import { exportCsv, exportPdf } from "@/lib/export";
+import { DIGEST_DASHBOARD_SECTION_ID } from "@/lib/portfolioDigest";
+import {
+  PORTFOLIO_EXPORT_HEADERS,
+  positionsToExportRows,
+  portfolioExportFilename,
+  portfolioPdfFilename,
+} from "@/lib/portfolioExport";
 
-interface InvestorPosition {
-  id: string;
-  invoice: (typeof MOCK_INVOICES)[number];
-  investedAmount: number;
-  expectedReturn: number;
-  status: "active" | "repaid";
+const DataTable = dynamic<DataTableProps<InvestorPosition>>(
+  () => import("@/components/ui/data-table").then((m) => m.DataTable),
+  {
+    ssr: false,
+    loading: () => <div className="h-48 rounded bg-zinc-900/40" aria-busy="true" />,
+  },
+);
+
+/**
+ * Chart-bearing modules are code-split so the investor dashboard's main bundle
+ * stays small (#1264/#1267). Each falls back to a localized skeleton while its
+ * chunk loads; the surrounding ErrorBoundary handles a failed chunk fetch
+ * (offline / degraded network) without taking the whole page down.
+ */
+const PortfolioDonut = dynamic<PortfolioDonutProps>(
+  () => import("@/components/dashboard/PortfolioDonut").then((m) => m.PortfolioDonut),
+  {
+    ssr: false,
+    loading: () => <ChartSkeleton label={tCharts("loading")} />,
+  },
+);
+
+const ConcentrationRiskAlerts = dynamic<ConcentrationRiskAlertsProps>(
+  () =>
+    import("@/components/analytics/ConcentrationRiskAlerts").then(
+      (m) => m.ConcentrationRiskAlerts,
+    ),
+  {
+    ssr: false,
+    loading: () => <ChartSkeleton label={tCharts("loading")} />,
+  },
+);
+
+const SellerAnalyticsDashboard = dynamic<SellerAnalyticsDashboardProps>(
+  () =>
+    import("@/components/analytics/SellerAnalyticsDashboard").then(
+      (m) => m.SellerAnalyticsDashboard,
+    ),
+  {
+    ssr: false,
+    loading: () => <ChartSkeleton label={tCharts("loading")} />,
+  },
+);
+
+/** Localized, a11y-friendly placeholder for a lazily loaded chart module. */
+function ChartSkeleton({ label }: { label: string }) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+      className="flex h-64 w-full animate-pulse items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/40"
+    >
+      <span className="text-sm text-zinc-400">{label}</span>
+    </div>
+  );
 }
 
-// Keep a small mock fallback but prefer hook data
-const POSITIONS: InvestorPosition[] = MOCK_INVOICES.slice(0, 4).map((inv, i) => ({
-  id: inv.id,
-  invoice: inv,
-  investedAmount: [15000, 50000, 5000, 100000][i],
-  expectedReturn: [15000, 50000, 5000, 100000][i] * (1 + inv.terms.discountRate),
-  status: inv.status === "repaid" ? "repaid" : "active",
-}));
+/** Loading must resolve within 30s or we surface an error state. */
+const INVESTOR_DASHBOARD_LOAD_TIMEOUT_MS = 30_000;
 
-const POSITION_COLUMNS: ColumnDef<InvestorPosition>[] = [
-  {
-    id: "invoice",
-    header: "Invoice",
-    accessor: (row) => row.invoice.metadata.invoiceNumber,
-    cell: (row) => (
-      <div>
-        <p className="font-medium text-foreground">{row.invoice.metadata.invoiceNumber}</p>
-        <p className="text-xs text-muted-foreground">{row.invoice.metadata.category}</p>
-      </div>
-    ),
-  },
-  {
-    id: "debtor",
-    header: "Debtor",
-    accessor: (row) => row.invoice.metadata.debtorName,
-    cell: (row) => <span className="text-muted-foreground">{row.invoice.metadata.debtorName}</span>,
-  },
-  {
-    id: "invested",
-    header: "Invested",
-    accessor: (row) => row.investedAmount,
-    cell: (row) => (
-      <span className="font-medium text-foreground">
-        {formatCurrency(row.investedAmount, "USDC", true)}
-      </span>
-    ),
-  },
-  {
-    id: "expected",
-    header: "Expected Return",
-    accessor: (row) => row.expectedReturn,
-    cell: (row) => (
-      <span className="font-medium text-success">
-        {formatCurrency(row.expectedReturn, "USDC", true)}
-      </span>
-    ),
-  },
-  {
-    id: "yield",
-    header: "Yield",
-    accessor: (row) => row.expectedReturn - row.investedAmount,
-    cell: (row) => (
-      <span className="text-primary">
-        +{formatCurrency(row.expectedReturn - row.investedAmount, "USDC", true)}
-      </span>
-    ),
-  },
-  {
-    id: "apr",
-    header: "APR",
-    accessor: (row) => row.invoice.terms.apr,
-    cell: (row) => (
-      <span className="font-medium text-primary">{formatApr(row.invoice.terms.apr)}</span>
-    ),
-  },
-  {
-    id: "risk",
-    header: "Risk",
-    accessor: (row) => row.invoice.riskTier,
-    cell: (row) => <RiskBadge tier={row.invoice.riskTier} />,
-  },
-  {
-    id: "due",
-    header: "Due Date",
-    accessor: (row) => row.invoice.terms.repaymentDate,
-    cell: (row) => (
-      <span className="text-xs text-muted-foreground">
-        {formatDate(row.invoice.terms.repaymentDate)}
-      </span>
-    ),
-  },
-  {
-    id: "actions",
-    header: "",
-    sortable: false,
-    cell: (row) => (
-      <Link
-        href={`/marketplace/${row.invoice.id}`}
-        className="text-xs text-primary hover:opacity-80"
-      >
-        View →
-      </Link>
-    ),
-  },
-];
-
-const totalInvested = POSITIONS.reduce((s, p) => s + p.investedAmount, 0);
-const totalExpected = POSITIONS.reduce((s, p) => s + p.expectedReturn, 0);
-const totalYield = totalExpected - totalInvested;
-
-const STATS = [
-  {
-    label: "Portfolio Value",
-    value: formatCurrency(totalInvested, "USDC", true),
-    change: "4 active positions",
-    changePositive: true,
-    icon: <DollarSign className="h-4 w-4" />,
-  },
-  {
-    label: "Expected Yield",
-    value: formatCurrency(totalYield, "USDC", true),
-    change: `${((totalYield / totalInvested) * 100).toFixed(1)}% return`,
-    changePositive: true,
-    icon: <TrendingUp className="h-4 w-4" />,
-  },
-  {
-    label: "Active Positions",
-    value: POSITIONS.length.toString(),
-    icon: <BarChart3 className="h-4 w-4" />,
-  },
-  {
-    label: "Avg. APR",
-    value: `${(POSITIONS.reduce((s, p) => s + p.invoice.terms.apr, 0) / POSITIONS.length).toFixed(1)}%`,
-    change: "Across all positions",
-    changePositive: true,
-    icon: <Clock className="h-4 w-4" />,
-  },
-];
+function toInvoicePositions(positions: InvestorPosition[]): InvoicePosition[] {
+  return positions
+    .filter((p): p is InvestorPosition & { invoice: NonNullable<InvestorPosition["invoice"]> } =>
+      Boolean(p.invoice),
+    )
+    .map((p) => ({
+      invoiceId: p.invoiceId,
+      invoice: p.invoice,
+      investedAmount: p.investedAmount,
+      expectedReturn: p.expectedReturn,
+      yieldEarned: Math.max(0, p.expectedReturn - p.investedAmount),
+      investedAt: p.invoice.createdAt,
+      status: p.status,
+    }));
+}
 
 export default function InvestorDashboardPage() {
-  const { isConnected } = useWallet();
+  const { isConnected, address } = useWallet();
   const { setWalletModalOpen } = useUIStore();
-  const { address } = useWallet();
-  const positionsQuery = usePositions(address ?? undefined, { refetchInterval: 30_000 });
+  const t = useTranslations("investorDashboard");
+  const tCommon = useTranslations("common");
+  const tCharts = useTranslations("charts");
+  const router = useRouter();
+  const { setFilters, resetFilters } = useInvoiceStore();
+  const { formatCurrency, formatDate, formatApr, formatPercentage } = useFormatters();
+  const positionsQuery = usePositions(address ?? undefined, {
+    refetchInterval: 30_000,
+  });
   const { execute } = useTransaction();
+  const { simulationDialogProps, onSimulationPreview } = useTxSimulation();
+  const { executeProtectedAction } = useVerifiedAction();
+  const toast = useToast();
+  const [donutFilter, setDonutFilter] = useState<DonutFilter | null>(null);
+  const [loadTimedOut, setLoadTimedOut] = useState(false);
+  const [listingTarget, setListingTarget] = useState<InvestorPosition | null>(null);
+  const { listings, listPosition, unlistPosition } = usePositionListingStore();
 
-  if (!isConnected) {
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted">
-          <BarChart3 className="h-6 w-6 text-muted-foreground" />
-        </div>
-        <h2 className="text-xl font-semibold text-foreground">Connect your wallet</h2>
-        <p className="text-sm text-muted-foreground">Connect to view your investment portfolio</p>
-        <Button onClick={() => setWalletModalOpen(true)}>Connect Wallet</Button>
-      </div>
-    );
-  }
+  const positionsData: InvestorPosition[] = useMemo(
+    () => positionsQuery.data ?? [],
+    [positionsQuery.data],
+  );
+  const isInitialLoading =
+    positionsQuery.isLoading || (positionsQuery.isFetching && !positionsQuery.data);
 
+  const donutPositions = useMemo(
+    () => toInvoicePositions(positionsData),
+    [positionsData],
+  );
+
+  const filteredPositions = useMemo(() => {
+    if (!donutFilter) return positionsData;
+    return positionsData.filter((pos) => {
+      const inv = pos.invoice;
+      if (!inv) return false;
+      switch (donutFilter.dimension) {
+        case "riskTier":
+          return inv.riskTier === donutFilter.value;
+        case "jurisdiction":
+          return inv.metadata.jurisdiction === donutFilter.value;
+        case "category":
+          return inv.metadata.category === donutFilter.value;
+        default:
+          return true;
+      }
+    });
+  }, [positionsData, donutFilter]);
+
+  const handleSegmentClick = useCallback(
+    (filter: DonutFilter | null) => {
+      setDonutFilter(filter);
+      if (!filter) {
+        resetFilters();
+        return;
+      }
+      resetFilters();
+      setFilters({
+        ...DEFAULT_FILTERS,
+        ...allocationToMarketplaceFilters(filter),
+      });
+      router.push(marketplacePathForAllocation(filter));
+    },
+    [resetFilters, setFilters, router],
+  );
+
+  useEffect(() => {
+    if (!isConnected || !isInitialLoading || loadTimedOut) return;
+
+    const id = window.setTimeout(() => {
+      setLoadTimedOut(true);
+    }, INVESTOR_DASHBOARD_LOAD_TIMEOUT_MS);
+
+    return () => window.clearTimeout(id);
+  }, [isConnected, isInitialLoading, loadTimedOut]);
+
+  useEffect(() => {
+    if (positionsQuery.isSuccess || positionsQuery.isError) {
+      setLoadTimedOut(false);
+    }
+  }, [positionsQuery.isSuccess, positionsQuery.isError]);
+
+  // Digest email deep link (#1225). The card is not mounted during the skeleton,
+  // so native hash scrolling on page load misses it; scroll once it has rendered.
+  const digestLandedRef = useRef(false);
+  useEffect(() => {
+    if (digestLandedRef.current || window.location.hash !== `#${DIGEST_DASHBOARD_SECTION_ID}`) return;
+    const target = document.getElementById(DIGEST_DASHBOARD_SECTION_ID);
+    if (!target) return;
+    digestLandedRef.current = true;
+    target.scrollIntoView({ block: "start" });
+  }, [isConnected, isInitialLoading, loadTimedOut]);
+
+  /**
+   * Claiming yield moves funds, so it sits behind the same verification session
+   * SME repayment does (#681). Previously this called `execute` directly, which
+   * meant an expired session reached the signing prompt with no re-verification
+   * step in between.
+   */
   const handleClaim = async (pos: InvestorPosition) => {
     if (!address) return;
-    await execute(() => prepareClaimPosition(pos.id, address), {
-      successMessage: "Claim submitted",
-      onSuccess: () => positionsQuery.refetch(),
+
+    const runClaim = async () => {
+      await execute(() => prepareClaimPosition(pos.id, address), {
+        successMessage: t("claim.successMessage"),
+        // Yield claims are the "yield available" notification channel, not the
+        // generic tx one — muting that preference must mute this too.
+        successNotificationType: "yieldAvailable",
+        onSimulationPreview,
+        onSuccess: () => positionsQuery.refetch(),
+        // Without this the failure toast's retry only clears the error; the
+        // investor still has an unclaimed position and no way back to it.
+        onRetry: () => {
+          void handleClaim(pos);
+        },
+      });
+    };
+
+    const result = await executeProtectedAction(runClaim, "claim");
+
+    // `requiresVerification` comes back only when no VerificationProvider is in
+    // the tree to raise the modal — surface the reason rather than failing mute.
+    if (result.requiresVerification) {
+      toast.error(
+        t("claim.verificationRequiredTitle"),
+        t("claim.verificationRequiredDesc"),
+        () => {
+          void handleClaim(pos);
+        }
+      );
+      return;
+    }
+
+    if (result.error && result.error !== "Wallet not connected") {
+      toast.error(t("claim.failedTitle"), result.error, () => {
+        void handleClaim(pos);
+      });
+    }
+  };
+
+  /**
+   * Listing a position commits the seller's assets to the secondary market, so
+   * it runs through the same verification gate as funding/claim/repayment
+   * (#1123) — previously it called the store directly and skipped it.
+   */
+  const handleListSubmit = (askPrice: number, expiresAt?: string) => {
+    if (!listingTarget || !address) return;
+    const target = listingTarget;
+
+    const runListing = async () => {
+      listPosition({
+        positionId: target.id,
+        askPrice,
+        impliedDiscount: computeImpliedDiscount(askPrice, target.expectedReturn),
+        listedAt: new Date().toISOString(),
+        expiresAt,
+        invoiceTokenId: target.invoice?.tokenId,
+        repaymentDate: target.invoice?.terms.repaymentDate,
+      });
+      toast.success(t("listing.success"));
+      setListingTarget(null);
+    };
+
+    void executeProtectedAction(runListing, "listing").then((result) => {
+      // No VerificationProvider in the tree to raise the modal — tell the user
+      // why nothing happened instead of failing silently.
+      if (result.requiresVerification) {
+        toast.error(
+          t("listing.verificationRequiredTitle"),
+          t("listing.verificationRequiredDesc"),
+          () => {
+            handleListSubmit(askPrice, expiresAt);
+          },
+        );
+        return;
+      }
+
+      if (result.error && result.error !== "Wallet not connected") {
+        toast.error("Listing failed", result.error, () => {
+          handleListSubmit(askPrice, expiresAt);
+        });
+      }
     });
   };
 
-  const POSITION_COLUMNS: ColumnDef<InvestorPosition>[] = [
+  /** Export visible positions as a CSV file. Scoped to the connected address. */
+  const handleExportCsv = useCallback(() => {
+    if (!positionsData.length) return;
+    const rows = positionsToExportRows(positionsData);
+    exportCsv(rows as Record<string, unknown>[], portfolioExportFilename(), [
+      ...PORTFOLIO_EXPORT_HEADERS,
+    ]);
+  }, [positionsData]);
+
+  /** Capture the positions card DOM node as a PDF. Falls back to window.print(). */
+  const handleExportPdf = useCallback(() => {
+    if (!positionsData.length) return;
+    void exportPdf("investor-positions-card", portfolioPdfFilename());
+  }, [positionsData]);
+
+  const columns: ColumnDef<InvestorPosition>[] = [
     {
       id: "invoice",
-      header: "Invoice",
-      accessor: (row) => row.invoice.metadata.invoiceNumber,
-      cell: (row) => (
-        <div>
-          <p className="font-medium text-foreground">{row.invoice.metadata.invoiceNumber}</p>
-          <p className="text-xs text-muted-foreground">{row.invoice.metadata.category}</p>
-        </div>
-      ),
-    },
-    {
-      id: "debtor",
-      header: "Debtor",
-      accessor: (row) => row.invoice.metadata.debtorName,
-      cell: (row) => <span className="text-muted-foreground">{row.invoice.metadata.debtorName}</span>,
+      header: t("table.invoice"),
+      accessor: (row) => row.invoice?.metadata.invoiceNumber ?? row.invoiceId,
     },
     {
       id: "invested",
-      header: "Invested",
+      header: t("table.invested"),
       accessor: (row) => row.investedAmount,
-      cell: (row) => (
-        <span className="font-medium text-foreground">{formatCurrency(row.investedAmount, "USDC", true)}</span>
-      ),
+      cell: (row) => formatCurrency(row.investedAmount),
     },
     {
       id: "expected",
-      header: "Expected Return",
+      header: t("table.expectedReturn"),
       accessor: (row) => row.expectedReturn,
-      cell: (row) => (
-        <span className="font-medium text-success">{formatCurrency(row.expectedReturn, "USDC", true)}</span>
-      ),
-    },
-    {
-      id: "yield",
-      header: "Yield",
-      accessor: (row) => row.expectedReturn - row.investedAmount,
-      cell: (row) => <span className="text-primary">+{formatCurrency(row.expectedReturn - row.investedAmount, "USDC", true)}</span>,
-    },
-    {
-      id: "apr",
-      header: "APR",
-      accessor: (row) => row.invoice.terms.apr,
-      cell: (row) => <span className="font-medium text-primary">{formatApr(row.invoice.terms.apr)}</span>,
-    },
-    {
-      id: "risk",
-      header: "Risk",
-      accessor: (row) => row.invoice.riskTier,
-      cell: (row) => (
-        <span className={cn("rounded-md border px-2 py-0.5 text-xs font-semibold", RISK_TIER_COLORS[row.invoice.riskTier])}>
-          {row.invoice.riskTier}
-        </span>
-      ),
-    },
-    {
-      id: "due",
-      header: "Due Date",
-      accessor: (row) => row.invoice.terms.repaymentDate,
-      cell: (row) => <span className="text-xs text-muted-foreground">{formatDate(row.invoice.terms.repaymentDate)}</span>,
+      cell: (row) => formatCurrency(row.expectedReturn),
     },
     {
       id: "actions",
@@ -261,129 +353,242 @@ export default function InvestorDashboardPage() {
       sortable: false,
       cell: (row) => (
         <div className="flex items-center gap-2">
-          {row.status === "repaid" ? (
+          {row.status === "repaid" && (
             <Button size="sm" onClick={() => handleClaim(row)}>
-              Claim
+              {t("table.claim")}
             </Button>
-          ) : null}
-          <Link href={`/marketplace/${row.invoice.id}`} className="text-xs text-primary hover:opacity-80">
-            View →
+          )}
+          {row.status === "active" &&
+            (listings[row.id] ? (
+              <Button size="sm" variant="outline" onClick={() => unlistPosition(row.id)}>
+                {t("table.unlist")}
+              </Button>
+            ) : (
+              <Button size="sm" variant="outline" onClick={() => setListingTarget(row)}>
+                <Tag className="h-3.5 w-3.5" aria-hidden /> {t("table.listForSale")}
+              </Button>
+            ))}
+          <Link
+            href={`/marketplace/${row.invoice?.id ?? row.invoiceId}`}
+            className="text-xs text-primary hover:opacity-80"
+          >
+            {t("table.view")}
           </Link>
         </div>
       ),
     },
   ];
 
-  const rawPositions = positionsQuery.data;
-  const positionsData: InvestorPosition[] = rawPositions
-    ? rawPositions.map((p) => ({
-        id: p.invoiceId,
-        invoice: p.invoice,
-        investedAmount: p.investedAmount,
-        expectedReturn: p.expectedReturn,
-        status: p.status as "active" | "repaid",
-      }))
-    : POSITIONS;
+  const stats = useMemo(
+    () => [
+      {
+        label: t("stats.portfolioValue"),
+        value: formatCurrency(
+          positionsData.reduce((sum, p) => sum + p.investedAmount, 0),
+        ),
+        icon: <DollarSign className="h-4 w-4" />,
+      },
+      {
+        label: t("stats.expectedReturn"),
+        value: formatCurrency(
+          positionsData.reduce((sum, p) => sum + p.expectedReturn, 0),
+        ),
+        icon: <TrendingUp className="h-4 w-4" />,
+      },
+      {
+        label: t("stats.yieldEarned"),
+        value: formatCurrency(
+          positionsData.reduce(
+            (sum, p) => sum + Math.max(0, p.expectedReturn - p.investedAmount),
+            0,
+          ),
+        ),
+        icon: <BarChart3 className="h-4 w-4" />,
+      },
+      {
+        label: t("stats.activePositions"),
+        value: String(positionsData.length),
+        icon: <Store className="h-4 w-4" />,
+      },
+    ],
+    [positionsData, formatCurrency, t],
+  );
+
+  if (!isConnected) {
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
+        <Store className="h-12 w-12 text-zinc-600" />
+        <h1 className="text-2xl font-semibold text-white">
+          {t("connectWallet.title")}
+        </h1>
+        <p className="max-w-md text-zinc-400">{t("connectWallet.description")}</p>
+        <Button onClick={() => setWalletModalOpen(true)}>
+          {tCommon("connectWallet")}
+        </Button>
+      </div>
+    );
+  }
+
+  if (isInitialLoading && !loadTimedOut) {
+    return <InvestorDashboardSkeleton />;
+  }
+
+  if (positionsQuery.isError || loadTimedOut) {
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
+        <AlertTriangle className="h-12 w-12 text-amber-500" />
+        <h1 className="text-2xl font-semibold text-white">
+          {t("error.title")}
+        </h1>
+        <p className="max-w-md text-zinc-400">
+          {loadTimedOut ? t("error.timeout") : t("error.description")}
+        </p>
+        <Button onClick={() => positionsQuery.refetch()}>{t("error.retry")}</Button>
+      </div>
+    );
+  }
+
+  // Empty portfolio: connected + success + zero positions
+  const isEmpty = positionsQuery.isSuccess && positionsData.length === 0;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <div className="mb-8 flex items-center justify-between">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Investor Dashboard</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Track your invoice financing portfolio</p>
+          <h1 className="text-2xl font-semibold text-white">{t("title")}</h1>
+          <p className="text-sm text-zinc-400">{t("subtitle")}</p>
         </div>
-        <Link href="/marketplace">
-          <Button variant="outline">
-            <Store className="h-4 w-4" /> Browse Marketplace
-          </Button>
-        </Link>
-      </div>
-
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {STATS.map((stat, i) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.07 }}
-          >
-            <StatCard {...stat} />
-          </motion.div>
-        ))}
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Active Positions</CardTitle>
-        </CardHeader>
-        <CardContent className="p-4 sm:p-6">
-          <DataTable
-            data={positionsData}
-            columns={POSITION_COLUMNS}
-            pageSize={5}
-            emptyState={{
-              title: "No positions",
-              message: "Fund invoices on the marketplace to build your portfolio.",
-              illustration: <BarChart3 className="h-10 w-10 text-muted-foreground" />,
-            }}
+        <div className="flex items-center gap-2">
+          <StaleDataBadge
+            updatedAt={positionsQuery.dataUpdatedAt}
+            isFetching={positionsQuery.isFetching}
           />
-        </CardContent>
-      </Card>
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Allocation by Risk Tier</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {Object.entries(
-              POSITIONS.reduce<Record<string, number>>((acc, p) => {
-                acc[p.invoice.riskTier] = (acc[p.invoice.riskTier] || 0) + p.investedAmount;
-                return acc;
-              }, {})
-            ).map(([tier, amount]) => (
-              <div key={tier} className="space-y-1">
-                <div className="flex justify-between text-sm">
-                  <RiskBadge tier={tier as import("@/components/ui/badge").AnyRiskTier} />
-                  <span className="text-muted-foreground">
-                    {formatCurrency(amount, "USDC", true)}
-                  </span>
-                </div>
-                <Progress value={(amount / totalInvested) * 100} className="h-1.5" />
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Allocation by Jurisdiction</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {Object.entries(
-              POSITIONS.reduce<Record<string, number>>((acc, p) => {
-                const j = p.invoice.metadata.jurisdiction;
-                acc[j] = (acc[j] || 0) + p.investedAmount;
-                return acc;
-              }, {})
-            ).map(([jurisdiction, amount]) => (
-              <div key={jurisdiction} className="space-y-1">
-                <div className="flex justify-between text-sm">
-                  <span className="text-foreground">{jurisdiction}</span>
-                  <span className="text-muted-foreground">
-                    {formatCurrency(amount, "USDC", true)}
-                  </span>
-                </div>
-                <Progress
-                  value={(amount / totalInvested) * 100}
-                  className="h-1.5"
-                  indicatorClassName="bg-info"
-                />
-              </div>
-            ))}
-          </CardContent>
-        </Card>
+          {/* Export actions — disabled when loading or no positions */}
+          <button
+            type="button"
+            disabled={!positionsData.length || positionsQuery.isLoading}
+            aria-disabled={!positionsData.length || positionsQuery.isLoading}
+            aria-label={t("export.csvAriaLabel")}
+            title={!positionsData.length ? t("export.emptyTooltip") : undefined}
+            data-testid="export-csv-btn"
+            onClick={handleExportCsv}
+            className="rounded-md bg-zinc-800 px-3 py-1.5 text-sm text-zinc-200 transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-zinc-800 print:hidden"
+          >
+            {t("export.csv")}
+          </button>
+          <button
+            type="button"
+            disabled={!positionsData.length || positionsQuery.isLoading}
+            aria-disabled={!positionsData.length || positionsQuery.isLoading}
+            aria-label={t("export.pdfAriaLabel")}
+            title={!positionsData.length ? t("export.emptyTooltip") : undefined}
+            data-testid="export-pdf-btn"
+            onClick={handleExportPdf}
+            className="rounded-md bg-zinc-800 px-3 py-1.5 text-sm text-zinc-200 transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-zinc-800 print:hidden"
+          >
+            {t("export.pdf")}
+          </button>
+        </div>
       </div>
+
+      {/* Stats row — always visible so the user sees zeros, not nothing */}
+      <ErrorBoundary compact>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <StatCard
+              key={stat.label}
+              label={stat.label}
+              value={stat.value}
+              icon={stat.icon}
+            />
+          ))}
+        </div>
+      </ErrorBoundary>
+
+      {/* KYC card stays visible regardless of positions */}
+      <KycStatusCard />
+
+      {isEmpty ? (
+        /* ── Empty portfolio state ─────────────────────────────────────── */
+        <EmptyState
+          variant="no-positions"
+          title={t("empty.title")}
+          description={t("empty.description")}
+          cta={{
+            label: t("browseMarketplace"),
+            onClick: () => router.push("/marketplace"),
+          }}
+          data-tour="investor-empty-state"
+        />
+      ) : (
+        <>
+          <ErrorBoundary compact>
+            <ConcentrationRiskAlerts positions={positionsData} />
+          </ErrorBoundary>
+
+          {/* Portfolio donut charts — lazily loaded, empty data handled inside */}
+          <ErrorBoundary>
+            <Card>
+              <CardHeader>
+                <CardTitle>{t("allocation.title")}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {donutPositions.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-zinc-400">
+                    {t("allocation.empty")}
+                  </p>
+                ) : (
+                  <PortfolioDonut
+                    positions={donutPositions}
+                    activeFilter={donutFilter}
+                    onSegmentClick={handleSegmentClick}
+                  />
+                )}
+              </CardContent>
+            </Card>
+          </ErrorBoundary>
+
+          {/* Seller analytics — only shown when the investor has active listings */}
+          <ErrorBoundary compact>
+            <SellerAnalyticsDashboard
+              listings={Object.values(listings).filter((l) =>
+                positionsData.some((p) => p.id === l.positionId),
+              )}
+              positions={positionsData}
+            />
+          </ErrorBoundary>
+
+          {/* Positions data table */}
+          <ErrorBoundary>
+            <Card id="investor-positions-card">
+              <CardHeader className="flex flex-row items-center justify-between gap-3">
+                <CardTitle>{t("positions.title")}</CardTitle>
+                <Badge variant="secondary">
+                  {t("positions.count", { count: filteredPositions.length })}
+                </Badge>
+              </CardHeader>
+              <CardContent>
+                <DataTable
+                  data={filteredPositions}
+                  columns={columns}
+                  emptyMessage={t("positions.empty")}
+                />
+              </CardContent>
+            </Card>
+          </ErrorBoundary>
+        </>
+      )}
+
+      <ListPositionDialog
+        open={Boolean(listingTarget)}
+        onOpenChange={(open) => {
+          if (!open) setListingTarget(null);
+        }}
+        position={listingTarget}
+        onSubmit={handleListSubmit}
+      />
+
+      <TxSimulationPreview {...simulationDialogProps} />
     </div>
   );
 }

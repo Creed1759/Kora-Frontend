@@ -3,7 +3,16 @@
 import * as React from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+
+function useSafeCommonTranslations() {
+  try {
+    return useTranslations("common");
+  } catch {
+    return null;
+  }
+}
 import {
   format,
   parseISO,
@@ -43,12 +52,15 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
       id,
       onChange,
       disabled,
-      placeholder = "Select date...",
+      placeholder,
       ...props
     },
     ref
   ) => {
-    const inputId = id || label?.toLowerCase().replace(/\s+/g, "-") || React.useId();
+    const t = useSafeCommonTranslations();
+    const effectivePlaceholder = placeholder ?? t?.("selectDate");
+    const generatedId = React.useId();
+    const inputId = id || label?.toLowerCase().replace(/\s+/g, "-") || generatedId;
     const errorId = `${inputId}-error`;
     const hintId = `${inputId}-hint`;
 
@@ -186,9 +198,15 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
           </label>
         )}
 
-        {/* Hidden input registered with react-hook-form */}
+        {/* Visually-hidden input registered with react-hook-form.
+            We use className="sr-only" rather than type="hidden" so that
+            React's synthetic onChange fires correctly (type="hidden" inputs
+            silently swallow React change events, breaking RTL tests).
+            tabIndex={-1} ensures keyboard users skip it (the trigger button
+            is the keyboard target). */}
         <input
-          type="hidden"
+          className="sr-only"
+          tabIndex={-1}
           id={inputId}
           ref={ref}
           name={props.name}
@@ -203,7 +221,6 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
               type="button"
               disabled={disabled}
               aria-describedby={ariaDescribedBy || undefined}
-              aria-invalid={!!error}
               className={cn(
                 "h-10 w-full rounded-lg border bg-card px-3 text-sm text-foreground flex items-center justify-between transition-colors",
                 "border-input cursor-pointer text-left focus:outline-none focus:ring-1 focus:ring-ring/50 focus:border-ring",
@@ -215,7 +232,7 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
               )}
             >
               <span className="truncate">
-                {selectedDate && isValid(selectedDate) ? format(selectedDate, "PPP") : placeholder}
+                {selectedDate && isValid(selectedDate) ? format(selectedDate, "PPP") : effectivePlaceholder}
               </span>
               <CalendarIcon className="h-4 w-4 text-muted-foreground shrink-0" />
             </button>
